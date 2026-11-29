@@ -3,7 +3,7 @@ import type { DivUiRefComponent } from "@/components/entities/_shared/system.typ
 export interface ModalProps extends DivUiRefComponent {
     children: React.ReactNode;
     isOpen: boolean;
-    onClose: () => void;
+    onClose: VoidFunction;
     hasBackground?: boolean;
 };
 

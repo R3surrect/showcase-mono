@@ -12,8 +12,8 @@ interface BaseToastData extends Omit<DivUiComponent, 'id'> {
     text?: string;
     status: ToastStatuses;
 
-    onClose?: () => void;
-    onClick?: () => void;
+    onClose?: VoidFunction;
+    onClick?: VoidFunction;
 }
 
 // #region DialogTypes
@@ -24,20 +24,20 @@ export interface DialogBaseData {
 
 export interface OnlyConfirmDialogToastData {
     type: 'dialog';
-    onConfirm: () => void;
-    onDeny?: () => void;
+    onConfirm: VoidFunction;
+    onDeny?: VoidFunction;
 }
 
 export interface OnlyDenyDialogToastData {
     type: 'dialog';
-    onConfirm?: () => void;
-    onDeny: () => void;
+    onConfirm?: VoidFunction;
+    onDeny: VoidFunction;
 }
 
 export interface BothActionsDialogToastData {
     type: 'dialog';
-    onConfirm: () => void;
-    onDeny: () => void;
+    onConfirm: VoidFunction;
+    onDeny: VoidFunction;
 }
 
 export interface NonDialogToastData {
@@ -58,5 +58,5 @@ export interface ToastStore {
     toastList: ToastData[];
     pushToast: (data: ToastCreateData) => void;
     deleteToast: (item: ToastData) => void;
-    clearToasts: () => void;
+    clearToasts: VoidFunction;
 }

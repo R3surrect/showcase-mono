@@ -8,5 +8,5 @@ export default interface TaskStore {
     addTask: (newTask: Task) => void;
     deleteTask: (taskId: string) => void;
     updateTask: (taskId: string, updatedTask: Task) => void;
-    loadTasks: () => void;
+    loadTasks: VoidFunction;
 }
