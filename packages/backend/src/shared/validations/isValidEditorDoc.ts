@@ -1,8 +1,8 @@
 import { getSchema, type JSONContent } from '@tiptap/core';
 import { Node } from '@tiptap/pm/model';
-import { extensions } from '../editor/extensions.js';
+import { baseExtensions } from '../editor/editor.extensions.js';
 
-const schema = getSchema(extensions);
+const schema = getSchema(baseExtensions);
 
 export const isValidEditorDoc = (json: unknown): json is JSONContent => {
     try {
