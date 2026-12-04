@@ -1,7 +1,13 @@
 @import url('@global/styles/_variables.css');
 
 .editorView {
-    max-height: 30dvh;
+    max-height: 50dvh;
+    padding: 1rem;
+    border-radius: var(--border-radius-4);
+    border: 1px dashed var(--warm-green-500);
+    color: var(--monochrome-800);
+    overflow: scroll;
+    white-space: pre-wrap;
 }
 
 .editorView ul,
