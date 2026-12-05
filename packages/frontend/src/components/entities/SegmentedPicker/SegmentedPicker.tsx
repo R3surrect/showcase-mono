@@ -19,21 +19,26 @@ const SegmentedPicker = ({
             align='center'
             overflow={overflow}
         >
-            <AnimatePresence>
-                {label &&
-                    <Text
-                        truncate={false}
-                        size={6}
-                        weight='bolder'
-                        color='var(--monochrome-700)'
-                        wrap
-                    >
-                        {label}
-                    </Text>}
-                <Stack gap='sm' direction='row' overflow='auto' wrap={wrap}>
+            {label &&
+                <Text
+                    truncate={false}
+                    size={6}
+                    weight='bolder'
+                    color='var(--monochrome-700)'
+                    wrap
+                >
+                    {label}
+                </Text>}
+            <Stack
+                gap='sm'
+                direction='row'
+                overflow='auto'
+                wrap={wrap}
+            >
+                <AnimatePresence>
                     {children}
-                </Stack>
-            </AnimatePresence>
+                </AnimatePresence>
+            </Stack>
         </Stack>
     </>
 }
