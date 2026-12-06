@@ -14,13 +14,13 @@ const NoteCard = (props: NoteCardProps) => {
         <Stack direction='row' justify='space-between'>
             <Stack direction='row' gap='sm' align='center'>
                 <LucideFileText size="24" color="var(--warm-green-500)" style={{ flexShrink: 0 }} />
-                <Text truncate size={5} color="var(--warm-green-700)" weight='bolder'>{props.title}</Text>
+                <Text truncate size={5} color="var(--warm-green-700)" weight='bolder'>{props.label}</Text>
             </Stack>
             {props.toolbar}
         </Stack>
-        <Text color='var(--neutral-850)' weight='bold' truncate wrap truncateAfter={5} clamped>
-            {props.details}
-        </Text>
+        {/* <Text color='var(--neutral-850)' weight='bold' truncate wrap truncateAfter={5} clamped>
+            {props.content}
+        </Text> */}
         <Stack gap='sm'>
             {
                 props.task &&
