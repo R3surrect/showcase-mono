@@ -1,25 +1,24 @@
 @import url('@global/styles/_variables.css');
+@import url('@global/styles/_semantics.css');
 @import url('@global/styles/_breakpoints.css');
 
 .surface {
     /*TODO a11y */
     outline: none;
     min-height: 0;
-    /* height: 100%; */
-    /* width: 100%; */
     padding: 1.25rem;
     background: var(--lite-white);
     border: 1px solid var(--neutral-400);
     backdrop-filter: blur(3.5rem);
     transition: .3s;
 
-    border-radius: var(--border-radius-25);
     height: var(--surface-height, fit-content);
     width: var(--surface-width, fit-content);
     overflow: var(--surface-overflow, auto);
 }
 
-.surface[data-radius='sm'] { border-radius: var(--border-radius-4) }
+.surface[data-radius='xs'] { border-radius: var(--border-radius-4) }
+.surface[data-radius='sm'] { border-radius: var(--border-radius-10) }
 .surface[data-radius='md'] { border-radius: var(--border-radius-15) }
 .surface[data-radius='lg'] { border-radius: var(--border-radius-25) }
 
@@ -29,19 +28,25 @@
 .surface[data-width='max'] { width: 100% }
 .surface[data-width='fit'] { width: fit-content }
 
+.surface[data-padding='none'] { padding: 0 }
+.surface[data-padding='xs']   { padding: 0.5rem }
+.surface[data-padding='sm']   { padding: 0.75rem }
+.surface[data-padding='md']   { padding: 1rem }
+.surface[data-padding='lg']   { padding: 1.5rem }
+
 .glass {
     background-color: var(--glass-surface-light-45);
     border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 80%);
 }
 
-.solid,
-.outline {
+.solid {
     background-color: var(--lite-white);
-    border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent var(--opacity-high));
+    border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 80%);
+
 }
 
 .outline {
-    background-color: color-mix(in srgb, var(--surface-color), transparent var(--opacity-full));
-    border: 1px solid color-mix(in srgb, var(--surface-color), transparent var(--opacity-super));
+    border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 60%);
+    background-color: var(--surface-color);
     box-shadow: none;
 }

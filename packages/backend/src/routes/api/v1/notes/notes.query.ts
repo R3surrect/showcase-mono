@@ -29,7 +29,7 @@ export type InsertNoteMutation = (data: NoteDbCreateInput) => Promise<NoteCreate
 export const createNote: InsertNoteMutation = ({ label, content, projectId, taskId, ownerId }) =>
     sql<NoteCreateOutput[]>`
         INSERT INTO notes(label, content, project_id, task_id, owner_id)
-        values (${label}, ${sql.json(content)}, ${projectId}, ${taskId}, ${ownerId})
+        values (${label ?? null}, ${sql.json(content)}, ${projectId ?? null}, ${taskId ?? null}, ${ownerId})
         RETURNING *
     `;
 

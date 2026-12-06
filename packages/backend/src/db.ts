@@ -7,7 +7,13 @@ const sql: postgres.Sql = postgres({
     database: config.db.PGDATABASE,
     username: config.db.PGUSER,
     password: config.db.PGPASSWORD,
-    transform: postgres.toCamel
+    transform: {
+        undefined: null,
+        column: {
+            from: postgres.toCamel,
+            to: postgres.fromCamel,
+        },
+    },
 })
 
 export default sql;

@@ -9,9 +9,9 @@ export interface BannerProps extends DivUiRefComponent {
     children: ReactNode;
     variant: Variants;
     hintId?: string;
-    onClose?: () => void;
-    onAction?: () => void;
-    onAfterClose?: () => void;
+    onClose?: VoidFunction;
+    onAction?: VoidFunction;
+    onAfterClose?: VoidFunction;
     isClosable?: boolean;
 };
 

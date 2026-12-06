@@ -1,8 +1,9 @@
+import type { JSONContent } from "@tiptap/core";
 import type { HslColor } from "colord";
 
 export interface NoteCardProps {
-    title: string;
-    details: string;
+    label?: string;
+    content: JSONContent;
     project?: {
         label: string;
         color: HslColor;

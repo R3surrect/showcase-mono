@@ -6,14 +6,13 @@ export const noteSchema = z.object({
     label: z
         .string()
         .trim()
-        .min(1, 'Required field')
-        .max(32, 'Note label is too large'),
-        
-    content: z.record(z.string(), z.unknown()).refine(isValidEditorDoc, 'Invalid document'),
+        .max(32, 'Note label is too large')
+        .optional(),
 
+    content: z.record(z.string(), z.unknown()).refine(isValidEditorDoc, 'Invalid document'),
     ownerId: z.number().int().positive(),
-    projectId: z.number().int().positive(),
-    taskId: z.number().int().positive(),
+    projectId: z.number().int().positive().optional(),
+    taskId: z.number().int().positive().optional(),
 
     createdAt: z.date().or(z.iso.datetime()),
     updatedAt: z.date().or(z.iso.datetime()),

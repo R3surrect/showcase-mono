@@ -17,6 +17,7 @@ const Surface = ({
     height = 'fit',
     width = 'max',
     overflow = 'auto',
+    padding = 'md',
     ...props
 }: SurfaceProps) => {
     const isHeightCustomValue = !AXIS_SIZE_SET.has(height);
@@ -36,6 +37,7 @@ const Surface = ({
             data-radius={cornerRadius}
             data-height={height}
             data-width={width}
+            data-padding={padding}
             style={style}
             {...props}
         >
