@@ -1,13 +1,37 @@
 @import url('@global/styles/_variables.css');
 
 .editorView {
-    max-height: 50dvh;
+    max-height: 50vh;
+    min-height: 0;
     padding: 1rem;
     border-radius: var(--border-radius-4);
-    border: 1px dashed var(--warm-green-500);
     color: var(--monochrome-800);
-    overflow: scroll;
     white-space: pre-wrap;
+    overflow: var(--editor-overflow, scroll);
+}
+
+.compact {
+    height: inherit;
+    padding-bottom: 2rem;
+    scrollbar-width: none;
+}
+
+.compact::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+
+    height: 32px;
+    background: linear-gradient(to top,
+            rgba(255, 255, 255, 1) 15%,
+            rgba(255, 255, 255, 0) 100%);
+}
+
+.outline {
+    border: 1px dashed var(--warm-green-300);
 }
 
 .editorView ul,
@@ -35,8 +59,6 @@
 
 .editorView code {
     padding: 0.15em 0.35em;
-    line-height: 1.5;
-    border-radius: 0.25rem;
     background: var(--cold-blue-gray-400);
     color: var(--lite-white);
     font-family: monospace;
