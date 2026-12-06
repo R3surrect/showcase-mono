@@ -1,12 +1,4 @@
-import { useState } from 'react';
-import {
-    Controller,
-    useController,
-    useForm,
-    useWatch,
-    type SubmitErrorHandler
-} from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller } from 'react-hook-form';
 import { ContentHeader } from '@/components/entities/ContentHeader/ContentHeader';
 import Stack from '@/components/entities/Stack/Stack';
 import { LucideCheckCircle2, LucidePlusCircle } from 'lucide-react';
@@ -18,24 +10,13 @@ import NoteCard from '@/components/entities/NoteCard/NoteCard';
 import Modal from '@/components/shared/Modal/Modal';
 import Surface from '@/components/entities/Surface/Surface';
 import Input from '@/components/entities/Input/Input';
-import { useHintStore } from '@/store/useHintStore';
-
-import { noteCreateInputValidation } from '@showcase-mono/backend/routes/api/v1/notes/validations/note.create';
-import { useGetProjectsQuery } from '@/queries/projects/projects.query';
 import Select from '@/components/entities/Select/Select';
 import Option from '@/components/entities/Select/components/Option/Option';
 
-import { useEditor } from '@tiptap/react';
 import EditorToolbar from '@/components/entities/Editor/components/EditorToolbar/EditorToolbar';
 import EditorView from '@/components/entities/Editor/components/EditorView/EditorView';
-import { useGetTasksQuery } from '@/queries/tasks/task.query';
-import useToast from '@/components/entities/Toast/useToast';
-import type { NoteCreateInput, NoteCreateInputDirty } from '@showcase-mono/backend/routes/api/v1/notes/notes.types';
-import { useCreateNoteQuery, useGetNotesQuery } from '@/queries/notes/note.query';
-import type { TaskBaseOutput } from '@showcase-mono/backend/routes/api/v1/tasks/tasks.types';
-import { baseExtensions } from '@showcase-mono/backend/shared/editor/editor.extensions';
-
-export const hintId = 'notes-page-hint';
+import { useNotesPage } from './useNotesPage';
+import { hintId } from './Notes.constants';
 
 // const MOCK_NOTE_CARDS = [
 //     {
@@ -134,77 +115,27 @@ export const hintId = 'notes-page-hint';
 const toId = (raw: string) => (raw === '0' ? undefined : Number(raw));
 
 export const Component = () => {
-    const isDismissed = useHintStore(store => store.data[hintId]);
-    const dismiss = useHintStore(store => store.dismissHint);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-
-    const { data: notes = [], isLoading: isNotesLoading } = useGetNotesQuery();
-    const { data: projects = [], isLoading: isProjectsLoading } = useGetProjectsQuery();
-    const { data: tasks = [], isLoading: isTasksLoading } = useGetTasksQuery();
-
-    const { mutate: createNote } = useCreateNoteQuery();
-
     const {
+        dismiss,
+        isDismissed,
+        isNotesLoading,
+        notes,
+        isModalOpen,
+        setIsModalOpen,
+        handleSubmit,
+        onValid,
+        onInvalid,
         register,
         control,
-        handleSubmit,
         setValue,
-        formState: { isSubmitting, isDirty }
-    } = useForm({
-        resolver: zodResolver(noteCreateInputValidation),
-        mode: 'onChange',
-    })
-
-    const { field } = useController({ name: 'content', control });
-
-    const editor = useEditor({
-        immediatelyRender: true,
-        content: "",
-        extensions: baseExtensions,
-        editorProps: {
-            attributes: {
-                style: 'outline: none;',
-            },
-        },
-        onUpdate: ({ editor }) => field.onChange(editor.getJSON())
-    });
-
-    const selectedProjectId = useWatch({ control, name: 'projectId' });
-    const projectTasks: TaskBaseOutput[] = [];
-
-    for (const task of tasks) {
-        if (!selectedProjectId) break;
-        if (task.projectId !== 0)
-            if (Number(task.projectId) === Number(selectedProjectId)) projectTasks.push(task);
-    }
-
-    const { pushToast, clearToasts } = useToast();
-
-    const onValid = (data: NoteCreateInput) => {
-        clearToasts();
-        createNote(data);
-
-        pushToast({
-            text: `Note ${data.label} created`,
-            type: 'popup',
-            label: 'Task created',
-            status: 'success'
-        });
-    }
-
-    const onInvalid: SubmitErrorHandler<NoteCreateInputDirty> = (errors) => {
-        clearToasts();
-        Object.entries(errors).forEach(([fieldName, error]) => {
-            if (error?.message) {
-                pushToast({
-                    text: `${fieldName}: ${error.message}`,
-                    type: 'popup',
-                    label: 'Validation error',
-                    status: 'error'
-                });
-            }
-        });
-    }
+        isProjectsLoading,
+        isTasksLoading,
+        projectTasks,
+        projects,
+        editor,
+        isSubmitting,
+        isDirty
+    } = useNotesPage();
 
     return (
         <>
@@ -244,13 +175,12 @@ export const Component = () => {
                         </Text>
                     </Banner>
                 }
-                <Grid columns={notes.length < 5 ? notes.length : 5} autoRows='1fr'>
+                <Grid columns={5} autoRows='1fr'>
                     {
                         !isNotesLoading && notes.map(
                             data => <NoteCard
                                 key={data.id}
                                 content={data.content}
-
                             />
                         )
                     }
@@ -278,7 +208,7 @@ export const Component = () => {
                                             labelText="Project"
                                             setValue={(raw) => {
                                                 field.onChange(toId(raw));
-                                                setValue('taskId', 0, { shouldDirty: true, shouldValidate: true })
+                                                setValue('taskId', undefined, { shouldDirty: true, shouldValidate: true })
                                             }}
                                         >
                                             <Option
@@ -336,14 +266,13 @@ export const Component = () => {
                                 />
 
                                 <EditorToolbar editor={editor} />
-                                <EditorView editor={editor} />
+                                <EditorView editor={editor} compact />
 
                                 <Button
                                     variant="accent"
                                     width="max"
                                     type="submit"
                                     disabled={isSubmitting || !isDirty}
-                                // onClick={() => console.log(getValues('content'))}
                                 >
                                     <Stack direction="row" align="center">
                                         <LucideCheckCircle2 />
