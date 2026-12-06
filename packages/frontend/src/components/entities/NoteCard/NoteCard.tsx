@@ -6,21 +6,39 @@ import SegmentedPicker from "../SegmentedPicker/SegmentedPicker"
 import Surface from "../Surface/Surface"
 import type { NoteCardProps } from "./NoteCard.types"
 import Tag from "../Tag/Tag"
+import EditorView from "../Editor/components/EditorView/EditorView"
+import { useEditor } from "@tiptap/react"
+import { baseExtensions } from "@showcase-mono/backend/shared/editor/editor.extensions"
 
 const NoteCard = (props: NoteCardProps) => {
     const { hasSurface = true } = props;
+    const isCardCompact = props.label || props.project || props.task;
 
-    const Component = <Stack direction='column'>
-        <Stack direction='row' justify='space-between'>
-            <Stack direction='row' gap='sm' align='center'>
-                <LucideFileText size="24" color="var(--warm-green-500)" style={{ flexShrink: 0 }} />
-                <Text truncate size={5} color="var(--warm-green-700)" weight='bolder'>{props.label}</Text>
-            </Stack>
-            {props.toolbar}
-        </Stack>
-        {/* <Text color='var(--neutral-850)' weight='bold' truncate wrap truncateAfter={5} clamped>
-            {props.content}
-        </Text> */}
+    const editor = useEditor({
+        immediatelyRender: true,
+        content: props.content,
+        editable: false,
+        extensions: baseExtensions,
+        editorProps: {
+            attributes: {
+                style: 'outline: none;',
+            },
+        },
+    });
+
+    const componentRender = <>
+        {
+            props.label ?
+                <Stack direction='row' justify='space-between'>
+                    <Stack direction='row' gap='sm' align='center'>
+                        <LucideFileText size="24" color="var(--warm-green-500)" style={{ flexShrink: 0 }} />
+                        <Text truncate size={5} color="var(--warm-green-700)" weight='bolder'>{props.label}</Text>
+                    </Stack>
+                    {props.toolbar}
+                </Stack>
+                : props.toolbar
+        }
+        <EditorView editor={editor} compact={true} />
         <Stack gap='sm'>
             {
                 props.task &&
@@ -48,11 +66,31 @@ const NoteCard = (props: NoteCardProps) => {
                 </SegmentedPicker>
             }
         </Stack>
-    </Stack>;
+    </>;
+
+
+    const stackWrapperComponent = <>
+        {
+            isCardCompact ?
+                <Stack direction='column'>
+                    {componentRender}
+                </Stack>
+                : componentRender
+        }
+    </>
+        ;
 
     return hasSurface
-        ? <Surface data-interactive>{Component}</Surface>
-        : Component
+        ? <Surface
+            data-interactive
+            cornerRadius="sm"
+            overflow="hidden"
+            height='33vh'
+            padding='none'
+        >
+            {stackWrapperComponent}
+        </Surface>
+        : stackWrapperComponent
 }
 
 export default NoteCard;
