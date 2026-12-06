@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Controller, useController, useForm, type SubmitErrorHandler } from 'react-hook-form';
+import {
+    Controller,
+    useController,
+    useForm,
+    useWatch,
+    type SubmitErrorHandler
+} from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContentHeader } from '@/components/entities/ContentHeader/ContentHeader';
 import Stack from '@/components/entities/Stack/Stack';
@@ -20,138 +26,141 @@ import Select from '@/components/entities/Select/Select';
 import Option from '@/components/entities/Select/components/Option/Option';
 
 import { useEditor } from '@tiptap/react';
-import StarterKit from "@tiptap/starter-kit";
-
 import EditorToolbar from '@/components/entities/Editor/components/EditorToolbar/EditorToolbar';
 import EditorView from '@/components/entities/Editor/components/EditorView/EditorView';
 import { useGetTasksQuery } from '@/queries/tasks/task.query';
 import useToast from '@/components/entities/Toast/useToast';
 import type { NoteCreateInput, NoteCreateInputDirty } from '@showcase-mono/backend/routes/api/v1/notes/notes.types';
-import { useCreateNoteQuery } from '@/queries/notes/note.query';
+import { useCreateNoteQuery, useGetNotesQuery } from '@/queries/notes/note.query';
+import type { TaskBaseOutput } from '@showcase-mono/backend/routes/api/v1/tasks/tasks.types';
+import { baseExtensions } from '@showcase-mono/backend/shared/editor/editor.extensions';
 
 export const hintId = 'notes-page-hint';
 
-const MOCK_NOTE_CARDS = [
-    {
-        id: 'note-1',
-        title: "Discuss stealth approach and archer support with Legolas",
-        details: "Hold a tactical briefing with Legolas as part of the Ascend to Mordor initiative. Confirm his scouting findings along the border of Mordor, align on the safest path toward Mount Doom, and ensure our long-range defense and ranged cover are fully coordinated before the final push.",
-        color: { h: 230, s: 80, l: 56 },
-        task: { label: 'Scouting & Recon' },
-        project: {
-            label: "💍 Ascend to Mordor",
-            color: { h: 160, s: 50, l: 50 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-2',
-        title: "Audit lembas bread rations and water supplies",
-        details: "Check remaining inventory with Samwise before crossing the Dead Marshes. Ensure enough provisions are packed for the final stretch without slowing down our pace.",
-        color: { h: 40, s: 90, l: 50 },
-        task: { label: 'Provisions' },
-        project: {
-            label: "💍 Ascend to Mordor",
-            color: { h: 160, s: 50, l: 50 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-3',
-        title: "Reforge Narsil into Andúril",
-        details: "Coordinate with the Elven smiths in Rivendell. Verify the inscriptions on the blade and schedule the handover ceremony with Aragorn.",
-        color: { h: 200, s: 15, l: 45 },
-        task: { label: 'Equipment' },
-        project: {
-            label: "👑 Return of the King",
-            color: { h: 280, s: 60, l: 55 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-4',
-        title: "Beacon lighting protocol for Gondor",
-        details: "Confirm watchtower shifts along the White Mountains. Ensure dry firewood and oil reserves are stocked at Amon Dîn and Eilenach in case Minas Tirith calls for aid.",
-        color: { h: 10, s: 85, l: 55 },
-        task: { label: 'Emergency Comms' },
-        project: {
-            label: "🔥 Defense of Minas Tirith",
-            color: { h: 15, s: 80, l: 50 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-5',
-        title: "Review Minas Tirith archive scrolls",
-        details: "Research Isildur's account of the One Ring. Look for specific mentions of the markings that appear when the band is exposed to fire.",
-        color: { h: 0, s: 0, l: 0 }, // Чистый черный HSL
-        task: { label: 'Lore Research' },
-        project: {
-            label: "🧙‍♂️ White Council",
-            color: { h: 210, s: 20, l: 70 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-6',
-        title: "Negotiate eagle airlift contingency",
-        details: "Send a moth messenger to Gwaihir. Establish extraction coordinates near the Black Gate in case ground retreat becomes impossible.",
-        color: { h: 190, s: 75, l: 48 },
-        task: { label: 'Extraction Plan' },
-        project: {
-            label: "💍 Ascend to Mordor",
-            color: { h: 160, s: 50, l: 50 },
-        },
-        hasSurface: true,
-        toolbar: null
-    },
-    {
-        id: 'note-7',
-        title: "Fortify Helm's Deep outer wall",
-        details: "Inspect the drainage culvert at the base of the Deeping Wall. Reinforce the gatehouse with heavy timber beams before Saruman's vanguard arrives.",
-        color: { h: 120, s: 45, l: 40 },
-        task: { label: 'Fortifications' },
-        project: {
-            label: "🐎 Rohan Defense",
-            color: { h: 95, s: 55, l: 45 },
-        },
-        hasSurface: true,
-        toolbar: null
-    }
-];
+// const MOCK_NOTE_CARDS = [
+//     {
+//         id: 'note-1',
+//         title: "Discuss stealth approach and archer support with Legolas",
+//         details: "Hold a tactical briefing with Legolas as part of the Ascend to Mordor initiative. Confirm his scouting findings along the border of Mordor, align on the safest path toward Mount Doom, and ensure our long-range defense and ranged cover are fully coordinated before the final push.",
+//         color: { h: 230, s: 80, l: 56 },
+//         task: { label: 'Scouting & Recon' },
+//         project: {
+//             label: "💍 Ascend to Mordor",
+//             color: { h: 160, s: 50, l: 50 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-2',
+//         title: "Audit lembas bread rations and water supplies",
+//         details: "Check remaining inventory with Samwise before crossing the Dead Marshes. Ensure enough provisions are packed for the final stretch without slowing down our pace.",
+//         color: { h: 40, s: 90, l: 50 },
+//         task: { label: 'Provisions' },
+//         project: {
+//             label: "💍 Ascend to Mordor",
+//             color: { h: 160, s: 50, l: 50 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-3',
+//         title: "Reforge Narsil into Andúril",
+//         details: "Coordinate with the Elven smiths in Rivendell. Verify the inscriptions on the blade and schedule the handover ceremony with Aragorn.",
+//         color: { h: 200, s: 15, l: 45 },
+//         task: { label: 'Equipment' },
+//         project: {
+//             label: "👑 Return of the King",
+//             color: { h: 280, s: 60, l: 55 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-4',
+//         title: "Beacon lighting protocol for Gondor",
+//         details: "Confirm watchtower shifts along the White Mountains. Ensure dry firewood and oil reserves are stocked at Amon Dîn and Eilenach in case Minas Tirith calls for aid.",
+//         color: { h: 10, s: 85, l: 55 },
+//         task: { label: 'Emergency Comms' },
+//         project: {
+//             label: "🔥 Defense of Minas Tirith",
+//             color: { h: 15, s: 80, l: 50 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-5',
+//         title: "Review Minas Tirith archive scrolls",
+//         details: "Research Isildur's account of the One Ring. Look for specific mentions of the markings that appear when the band is exposed to fire.",
+//         color: { h: 0, s: 0, l: 0 }, // Чистый черный HSL
+//         task: { label: 'Lore Research' },
+//         project: {
+//             label: "🧙‍♂️ White Council",
+//             color: { h: 210, s: 20, l: 70 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-6',
+//         title: "Negotiate eagle airlift contingency",
+//         details: "Send a moth messenger to Gwaihir. Establish extraction coordinates near the Black Gate in case ground retreat becomes impossible.",
+//         color: { h: 190, s: 75, l: 48 },
+//         task: { label: 'Extraction Plan' },
+//         project: {
+//             label: "💍 Ascend to Mordor",
+//             color: { h: 160, s: 50, l: 50 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     },
+//     {
+//         id: 'note-7',
+//         title: "Fortify Helm's Deep outer wall",
+//         details: "Inspect the drainage culvert at the base of the Deeping Wall. Reinforce the gatehouse with heavy timber beams before Saruman's vanguard arrives.",
+//         color: { h: 120, s: 45, l: 40 },
+//         task: { label: 'Fortifications' },
+//         project: {
+//             label: "🐎 Rohan Defense",
+//             color: { h: 95, s: 55, l: 45 },
+//         },
+//         hasSurface: true,
+//         toolbar: null
+//     }
+// ];
+
+const toId = (raw: string) => (raw === '0' ? undefined : Number(raw));
 
 export const Component = () => {
     const isDismissed = useHintStore(store => store.data[hintId]);
     const dismiss = useHintStore(store => store.dismissHint);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    const { data: notes = [], isLoading: isNotesLoading } = useGetNotesQuery();
     const { data: projects = [], isLoading: isProjectsLoading } = useGetProjectsQuery();
     const { data: tasks = [], isLoading: isTasksLoading } = useGetTasksQuery();
 
+    const { mutate: createNote } = useCreateNoteQuery();
+
     const {
         register,
-        handleSubmit,
         control,
+        handleSubmit,
+        setValue,
         formState: { isSubmitting, isDirty }
     } = useForm({
         resolver: zodResolver(noteCreateInputValidation),
         mode: 'onChange',
     })
 
-    const { mutate: createNote } = useCreateNoteQuery();
     const { field } = useController({ name: 'content', control });
 
     const editor = useEditor({
         immediatelyRender: true,
         content: "",
-        extensions: [
-            StarterKit,
-        ],
+        extensions: baseExtensions,
         editorProps: {
             attributes: {
                 style: 'outline: none;',
@@ -159,6 +168,15 @@ export const Component = () => {
         },
         onUpdate: ({ editor }) => field.onChange(editor.getJSON())
     });
+
+    const selectedProjectId = useWatch({ control, name: 'projectId' });
+    const projectTasks: TaskBaseOutput[] = [];
+
+    for (const task of tasks) {
+        if (!selectedProjectId) break;
+        if (task.projectId !== 0)
+            if (Number(task.projectId) === Number(selectedProjectId)) projectTasks.push(task);
+    }
 
     const { pushToast, clearToasts } = useToast();
 
@@ -226,10 +244,14 @@ export const Component = () => {
                         </Text>
                     </Banner>
                 }
-                <Grid columns={MOCK_NOTE_CARDS.length < 5 ? MOCK_NOTE_CARDS.length : 5} autoRows='1fr'>
+                <Grid columns={notes.length < 5 ? notes.length : 5} autoRows='1fr'>
                     {
-                        MOCK_NOTE_CARDS.map(
-                            ({ id, ...noteProps }) => <NoteCard key={id} {...noteProps} />
+                        !isNotesLoading && notes.map(
+                            data => <NoteCard
+                                key={data.id}
+                                content={data.content}
+
+                            />
                         )
                     }
                 </Grid>
@@ -253,11 +275,18 @@ export const Component = () => {
                                             ref={field.ref}
                                             disabled={field.disabled}
                                             value={String(field.value ?? 0)}
-                                            // value={field.value}
                                             labelText="Project"
-                                            setValue={(id) => field.onChange(id)}
+                                            setValue={(raw) => {
+                                                field.onChange(toId(raw));
+                                                setValue('taskId', 0, { shouldDirty: true, shouldValidate: true })
+                                            }}
                                         >
-                                            <Option emoji={String.fromCodePoint(0x1F4E5)} id={0} label="None" key={0} />
+                                            <Option
+                                                emoji={String.fromCodePoint(0x1F4E5)}
+                                                id={0}
+                                                label="None"
+                                                key={0}
+                                            />
                                             {
                                                 !isProjectsLoading &&
                                                 projects.map(item =>
@@ -282,16 +311,20 @@ export const Component = () => {
                                             ref={field.ref}
                                             disabled={field.disabled}
                                             value={String(field.value ?? 0)}
-                                            // value={field.value}
                                             labelText="Task"
-                                            setValue={(id) => field.onChange(id)}
+                                            setValue={(raw) => field.onChange(toId(raw))}
                                         >
-                                            <Option emoji={String.fromCodePoint(0x1F4E5)} id={0} label="None" key={0} />
+                                            <Option
+                                                emoji={String.fromCodePoint(0x1F4E5)}
+                                                id={0}
+                                                label="None"
+                                                key={0}
+                                            />
                                             {
                                                 !isTasksLoading &&
-                                                tasks.map(item =>
+                                                projectTasks.map(item =>
                                                     <Option
-                                                        emoji='👾'
+                                                        emoji='✏️'
                                                         label={item.label}
                                                         id={item.id}
                                                         key={item.id}
@@ -303,16 +336,14 @@ export const Component = () => {
                                 />
 
                                 <EditorToolbar editor={editor} />
-
-                                <Surface>
-                                    <EditorView editor={editor} />
-                                </Surface>
+                                <EditorView editor={editor} />
 
                                 <Button
                                     variant="accent"
                                     width="max"
                                     type="submit"
                                     disabled={isSubmitting || !isDirty}
+                                // onClick={() => console.log(getValues('content'))}
                                 >
                                     <Stack direction="row" align="center">
                                         <LucideCheckCircle2 />
