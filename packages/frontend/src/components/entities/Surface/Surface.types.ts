@@ -12,6 +12,7 @@ export interface SurfaceProps extends Omit<HTMLMotionProps<'div'>, 'className' |
     height?: AxisSizeVariations;
     width?: AxisSizeVariations;
     overflow?: Overflows;
+    padding?: Size;
 }
 
 export interface SurfaceVars extends React.CSSProperties {
