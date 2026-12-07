@@ -11,7 +11,7 @@ export const taskSchema = z.object({
         z.undefined(),
         z.null(),
         z.nan()
-    ]).transform(val => (val ? Number(val) : null)),
+    ]).transform(val => (val ? Number(val) : undefined)),
 
     priorityTagId: z.number().int().positive(),
     statusTagId: z.number().int().positive(),

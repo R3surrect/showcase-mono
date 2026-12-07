@@ -1,12 +1,43 @@
 import sql from "../../../../db.js";
-import type { NoteBaseOutput, NoteCreateOutput, NoteDbCreateInput, NoteDbDeleteInput, NoteDbUpdateInput, NoteUpdateOutput } from "./notes.types.js";
+import type {
+    NoteBaseOutput,
+    NoteCreateOutput,
+    NoteDbCreateInput,
+    NoteDbDeleteInput,
+    NoteDbUpdateInput,
+    NoteProjectTaskPreviewOutput,
+    NoteUpdateOutput
+} from "./notes.types.js";
 
-export type QueryNotesByUserId = (userId: number) => Promise<NoteBaseOutput[]>;
+export type QueryNotesByUserId = (userId: number) => Promise<NoteProjectTaskPreviewOutput[]>;
 export const findNotesByUserId: QueryNotesByUserId = (userId) =>
-    sql<NoteBaseOutput[]>`
-        SELECT *
+    sql<NoteProjectTaskPreviewOutput[]>`
+        SELECT
+            notes.*,
+            CASE
+                WHEN projects.id IS NULL THEN NULL
+                ELSE json_build_object(
+                    'label', projects.label,
+                    'color', projects.color,
+                    'emoji', projects.emoji
+                )
+            END AS project,
+            CASE
+                WHEN tasks.id IS NULL THEN NULL
+                ELSE json_build_object(
+                    'label', tasks.label,
+                    'isArchived', tasks.is_archived
+                )
+            END AS task
         FROM notes
-        WHERE owner_id = ${userId};
+        LEFT JOIN projects
+            ON notes.project_id = projects.id
+            AND projects.owner_id = ${userId}
+        LEFT JOIN tasks
+            ON notes.task_id = tasks.id
+            AND tasks.owner_id = ${userId}
+        WHERE notes.owner_id = ${userId}
+        ORDER BY notes.created_at ASC;
     `;
 
 export type QueryNotesByProjectId = (userId: number, projectId: number) => Promise<NoteBaseOutput[]>
@@ -14,7 +45,7 @@ export const findNotesByProjectId: QueryNotesByProjectId = (userId, projectId) =
     sql<NoteBaseOutput[]>`
         SELECT *
         FROM notes
-        WHERE notes.owner_id = ${userId} and projectId = ${projectId}
+        WHERE notes.owner_id = ${userId} and project_id = ${projectId}
     `;
 
 export type QueryNotesByTaskId = (userId: number, taskId: number) => Promise<NoteBaseOutput[]>
@@ -22,7 +53,7 @@ export const findNotesByTaskId: QueryNotesByTaskId = (userId, taskId) =>
     sql`
         SELECT *
         FROM notes
-        WHERE owner_id = ${userId} and taskId = ${taskId}
+        WHERE owner_id = ${userId} and task_id = ${taskId}
     `;
 
 export type InsertNoteMutation = (data: NoteDbCreateInput) => Promise<NoteCreateOutput[]>;

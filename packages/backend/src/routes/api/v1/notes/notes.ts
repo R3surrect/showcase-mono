@@ -18,10 +18,10 @@ export const notesRouter = new Hono<AuthEnv>()
             noteCreateInputValidation,
         ),
         async (c) => {
-                const data = c.req.valid('json');
-                
-                const newNote = await createNote({ ...data, ownerId: c.get('user').id });
-                return c.json(newNote, 201);
+            const data = c.req.valid('json');
+
+            const newNote = await createNote({ ...data, ownerId: c.get('user').id });
+            return c.json(newNote, 201);
         })
     .delete(
         '/:id',

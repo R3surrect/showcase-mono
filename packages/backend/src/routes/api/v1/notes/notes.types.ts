@@ -1,16 +1,40 @@
 import type z from "zod";
 import type { noteSchema } from "./notes.schema.js";
-import type { noteCreateInputValidation, noteCreateOutputSchema, noteDbCreateInputValidation } from "./validations/note.create.js";
-import type { noteDbUpdateValidation, noteUpdateOutputSchema, noteUpdateValidation } from "./validations/note.update.js";
-import type { noteDbDeleteValidation, noteDeleteValidation } from "./validations/note.delete.js";
+import type {
+    noteCreateInputValidation,
+    noteCreateOutputSchema,
+    noteDbCreateInputValidation
+} from "./validations/note.create.js";
+import type {
+    noteDbUpdateValidation,
+    noteUpdateOutputSchema,
+    noteUpdateValidation
+} from "./validations/note.update.js";
+import type {
+    noteDbDeleteValidation,
+    noteDeleteValidation
+} from "./validations/note.delete.js";
+import {
+    hasPreviewProjectDataMixin,
+    hasPreviewTaskDataMixin
+} from "../../../../shared/validations/mixins.js";
 
 export type Note = z.infer<typeof noteSchema>;
 export type NoteId = Note['id'];
 export type NoteOwnerId = Note['ownerId'];
 
 export type NoteBaseOutput = Omit<Note, 'ownerId' | 'updatedAt'>;
+export type NoteProjectPreviewOutput = NoteBaseOutput
+    & z.infer<z.ZodObject<typeof hasPreviewProjectDataMixin>>;
 
-export type NoteCreateInput = z.infer<typeof noteCreateInputValidation>;
+export type NoteTaskPreviewOutput = NoteBaseOutput
+    & z.infer<z.ZodObject<typeof hasPreviewTaskDataMixin>>;
+
+export type NoteProjectTaskPreviewOutput = NoteBaseOutput
+    & z.infer<z.ZodObject<typeof hasPreviewProjectDataMixin>>
+    & z.infer<z.ZodObject<typeof hasPreviewTaskDataMixin>>;
+
+export type NoteCreateInput = z.infer<typeof noteCreateInputValidation>
 export type NoteCreateInputDirty = z.input<typeof noteCreateInputValidation>;
 export type NoteDbCreateInput = z.infer<typeof noteDbCreateInputValidation>;
 
