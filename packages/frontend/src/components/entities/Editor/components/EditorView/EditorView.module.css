@@ -1,7 +1,7 @@
 @import url('@global/styles/_variables.css');
 
 .editorView {
-    max-height: 50vh;
+    max-height: 25rem;
     min-height: 0;
     padding: 1rem;
     border-radius: var(--border-radius-4);
@@ -11,23 +11,10 @@
 }
 
 .compact {
-    height: inherit;
-    padding-bottom: 2rem;
+    height: 100%;
+    /* padding-bottom: 2rem; */
     scrollbar-width: none;
-}
-
-.compact::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    pointer-events: none;
-
-    height: 32px;
-    background: linear-gradient(to top,
-            rgba(255, 255, 255, 1) 15%,
-            rgba(255, 255, 255, 0) 100%);
+    overflow-y: auto;
 }
 
 .outline {
@@ -61,6 +48,7 @@
     padding: 0.15em 0.35em;
     background: var(--cold-blue-gray-400);
     color: var(--lite-white);
+    line-height: 1.5;
     font-family: monospace;
     font-size: 0.875em;
 }
