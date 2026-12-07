@@ -1,7 +1,7 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { NotesService } from "./note.service";
 import useToast from "@/components/entities/Toast/useToast";
-import type { Note, NoteCreateInput, NoteDeleteInput, NoteUpdateInput } from "@showcase-mono/backend/routes/api/v1/notes/notes.types";
+import type { Note, NoteCreateInput, NoteDeleteInput, NoteProjectTaskPreviewOutput, NoteUpdateInput } from "@showcase-mono/backend/routes/api/v1/notes/notes.types";
 
 export const notesKeys = { all: ['notes'] as const };
 
@@ -29,7 +29,7 @@ export const useUpdateNotesQuery = () => {
         onMutate: async (variables) => {
             await queryClient.cancelQueries({ queryKey: notesKeys.all });
 
-            queryClient.setQueryData<Note[]>(notesKeys.all, prev =>
+            queryClient.setQueryData<NoteProjectTaskPreviewOutput[]>(notesKeys.all, prev =>
                 prev?.map(
                     note => note.id === variables.id
                         ? { ...note, ...variables }
