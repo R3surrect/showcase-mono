@@ -5,27 +5,35 @@
 }
 
 :root {
-    --status-success:   var(--warm-green-500);
+    --status-success  : var(--warm-green-500);
     --status-scheduled: var(--warm-yellow-400);
-    --status-warning:   var(--warm-orange-400);
-    --status-error:     var(--warm-red-400);
-    --status-info:      var(--cold-blue-gray-400);
+    --status-warning  : var(--warm-orange-400);
+    --status-error    : var(--warm-red-400);
+    --status-info     : var(--cold-blue-gray-400);
 }
 
 :root {
-    --title-size:       var(--font-size-level-1);
-    --header-size:      var(--font-size-level-2);
-    --subtitle-size:    var(--font-size-level-3);
-    --label-size:       var(--font-size-level-4);
-    --ui-main-size:     var(--font-size-level-5);
+    --title-size      : var(--font-size-level-1);
+    --header-size     : var(--font-size-level-2);
+    --subtitle-size   : var(--font-size-level-3);
+    --label-size      : var(--font-size-level-4);
+    --ui-main-size    : var(--font-size-level-5);
     --helper-text-size: var(--font-size-level-6);
     --footer-text-size: var(--font-size-level-7);
 }
 
 :root {
-    --accent:        var(--neutral-500);
+    --indent-none: var(--space-0);
+    --indent-xs  : var(--space-1);
+    --indent-sm  : var(--space-2);
+    --indent-md  : var(--space-3);
+    --indent-lg  : var(--space-4);
+}
+
+:root {
+    --accent       : var(--neutral-500);
     --link-inactive: var(--warm-gray-300);
-    --link-active:   var(--warm-green-500);
+    --link-active  : var(--warm-green-500);
 }
 
 :root {
