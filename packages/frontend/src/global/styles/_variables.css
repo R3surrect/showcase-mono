@@ -2,8 +2,8 @@
 
 /** Main Colors */
 :root {
-  --neutral-0: hsl(105, 12%, 95%);
-  --neutral-25: hsl(0, 0%, 64%);
+  --neutral-0  : hsl(105, 12%, 95%);
+  --neutral-25 : hsl(0, 0%, 64%);
   --neutral-100: hsl(53, 22%, 92%);
   --neutral-200: hsl(48, 31%, 84%);
   --neutral-250: hsl(47, 18%, 70%);
@@ -29,14 +29,23 @@
   --warm-green-600: hsl(67, 27%, 26%);
   --warm-green-700: hsl(68, 30%, 21%);
 
-  --warm-yellow-400: hsl(64, 39%, 53%);
-  --warm-red-400: hsl(11, 35%, 47%);
-  --warm-orange-400: hsl(35, 39%, 53%);
+  --warm-yellow-400   : hsl(64, 39%, 53%);
+  --warm-red-400      : hsl(11, 35%, 47%);
+  --warm-orange-400   : hsl(35, 39%, 53%);
   --cold-blue-gray-400: hsl(207, 10%, 42%);
 }
 
 :root {
-  --monochrome-0: hsl(0, 0%, 100%);
+    --space-0: 0;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+}
+
+:root {
+  --monochrome-0  : hsl(0, 0%, 100%);
   --monochrome-100: hsl(0, 0%, 96%);
   --monochrome-200: hsl(0, 0%, 90%);
   --monochrome-300: hsl(0, 0%, 83%);
@@ -49,26 +58,19 @@
 }
 
 :root {
-  --indent-sm: 0.5rem;
-  --indent-md: 1rem;
-  --indent-lg: 2rem;
-}
-
-:root {
-  --opacity-low: 20%;
+  --opacity-low   : 20%;
   --opacity-medium: 45%;
-  --opacity-high: 70%;
-  --opacity-super: 85%;
-  --opacity-full: 95%;
+  --opacity-high  : 70%;
+  --opacity-super : 85%;
+  --opacity-full  : 95%;
 }
 
 :root {
-  --font-accent: 'Cormorant Garamond', Georgia, "Times New Roman", serif;
-  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia,   "Times New Roman", serif;
+  --font-main  : 'Inter',              system-ui, -apple-system,     sans-serif;
 }
 
 /** Typography Roles (Fluid) */
-/*! FIX IT  */
 :root {
   --font-size-level-1: clamp(2.00rem, 0.900rem + 1.50vw, 3.00rem);
   --font-size-level-2: clamp(1.30rem, 1.000rem + 0.50vw, 2.00rem);
@@ -79,10 +81,9 @@
   --font-size-level-7: clamp(0.65rem, 0.600rem + 0.05vw, 0.75rem);
 }
 
-
 /** Corner rounding */
 :root {
-  --border-radius-4: 4px;
+  --border-radius-4 : 4px;
   --border-radius-10: 10px;
   --border-radius-15: 15px;
   --border-radius-20: 20px;
@@ -105,24 +106,82 @@
   --shadow-sm: 0px 0px 8px 0px rgba(26, 42, 30, 0.2);
 }
 
-/** Low bg-contrast shadows */
+/** Font weight */
 :root {
-  --shadow-text-highlight: 0 2px 6px rgba(255, 255, 255, 0.253), 0 4px 12px rgba(161, 140, 101, 0.363);
+  --font-weight-regular : 400;
+  --font-weight-medium  : 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold    : 700;
+  --font-weight-black   : 900;
+}
+
+/** Line height */
+:root {
+  --line-height-tight : 1.1;
+  --line-height-snug  : 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose : 1.75;
+}
+
+/** Letter spacing */
+:root {
+  --letter-spacing-tight : -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide  : 0.04em;
+}
+
+/** Border width */
+:root {
+  --border-width-0  : 0px;
+  --border-width-1  : 1px;
+  --border-width-2  : 2px;
+  --border-width-4  : 4px;
+}
+
+/** Blur */
+:root {
+  --blur-sm: 4px;
+  --blur-md: 10px;
+  --blur-lg: 20px;
+  --blur-xl: 32px;
+}
+
+/** Animation duration */
+:root {
+  --duration-fast  : 100ms;
+  --duration-base  : 200ms;
+  --duration-slow  : 350ms;
+  --duration-slower: 600ms;
+}
+
+/** Animation easing */
+:root {
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/** Z-index layers */
+:root {
+  --z-base    : 0;
+  --z-dropdown: 10;
+  --z-sticky  : 20;
+  --z-overlay : 30;
+  --z-modal   : 40;
+  --z-toast   : 50;
+  --z-tooltip : 60;
 }
 
 :root {
-  /** header */
-  --header-height: 7vh;
-  --sidebar-width: 12vw;
+  --icon-size-xs: 0.875rem;
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.5rem;
+  --icon-size-lg: 2rem;
+}
 
-  /** breadcrumbs*/
-  --breadcrumbs-height: 5vh;
-  --breadcrumbs-min-height: 32px;
-
-  /** Separated Shadows */
-
-  /*! TO OVERRIDE*/
-  --header-shadow: 0px 8px 60px 20px rgba(26, 42, 30, 0.2);
-  --sidebar-shadow: 2px 0px 20px rgba(40, 50, 30, 0.1);
-  --content-blocks-shadow: 0px 1px 8px 2px rgba(34, 59, 79, 0.3);
+/** Focus ring (accessibility) */
+:root {
+  --focus-ring-width: 2px;
+  --focus-ring-color: var(--warm-green-500);
+  --focus-ring-offset: 2px;
 }
