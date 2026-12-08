@@ -2,4 +2,36 @@
     "css.lint.validProperties": [
         "composes"
     ],
+    "eslint.format.enable": true,
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.formatOnSave": true,
+    "eslint.workingDirectories": [
+        {
+            "mode": "auto"
+        }
+    ],
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    },
+    "eslint.rules.customizations": [
+        {
+            "rule": "@stylistic/*",
+            "severity": "info"
+        }
+    ],
+    "[css]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": null,
+        "editor.codeActionsOnSave": {
+            "source.fixAll": "never"
+        }
+    },
+    "[postcss]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": null
+    },
+    "[scss]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": null
+    }
 }
