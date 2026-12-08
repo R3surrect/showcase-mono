@@ -38,8 +38,16 @@ export const Component = () => {
     return (
         <Stack direction='column'>
             <ContentHeader title='Проекты'>
-                <Button variant='outline' size='sm' onClick={() => setPageState({ type: 'create' })}>
-                    <Stack direction='row' gap='sm' align='center'>
+                <Button
+                    variant='outline'
+                    size='sm'
+                    onClick={() => setPageState({ type: 'create' })}
+                >
+                    <Stack
+                        direction='row'
+                        gap='sm'
+                        align='center'
+                    >
                         <LucidePlusCircle strokeWidth={1.5} />
                         Новый проект
                     </Stack>
@@ -78,13 +86,16 @@ export const Component = () => {
                     isOpen={pageState.type !== 'idle'}
                     onClose={() => setPageState({ type: 'idle' })}
                 >
-                    <Surface height='90vh' width='50vw' overflow='auto'>
+                    <Surface
+                        height='90vh'
+                        width='50vw'
+                        overflow='auto'
+                    >
                         {
                             (selectedProject && pageState.type === 'view') &&
                             <Surface
                                 height='fit'
                                 variant='outline'
-                                color={colord(selectedProject.color).toHslString()}
                             >
                                 <ProjectCard
                                     {...selectedProject}
