@@ -32,8 +32,8 @@ const SegmentedPicker = ({
             <Stack
                 gap='sm'
                 direction='row'
-                overflow='auto'
                 wrap={wrap}
+                overflow='hidden' // ? test
             >
                 <AnimatePresence>
                     {children}
