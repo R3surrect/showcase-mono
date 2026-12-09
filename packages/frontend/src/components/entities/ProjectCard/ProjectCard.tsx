@@ -88,7 +88,7 @@ const ProjectCard = ({
     return hasSurface ? <Surface
         variant="outline"
         isAnimated
-        color={colord(color).toHslString()}
+        // color={colord(color).lighten(0.8).toHslString()}
         width={width}
         data-interactive
         {...props}

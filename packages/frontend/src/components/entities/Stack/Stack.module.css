@@ -1,6 +1,6 @@
-@import url("@global/styles/_variables");
-@import url("@global/styles/_breakpoints");
-
+@import url("@global/styles/_variables.css");
+@import url("@global/styles/_breakpoints.css");
+@import url("@global/styles/_semantics.css");
 
 .stack {
     display: flex;

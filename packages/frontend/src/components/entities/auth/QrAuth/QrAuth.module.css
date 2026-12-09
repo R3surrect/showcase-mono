@@ -1,5 +1,5 @@
-@import url("@global/styles/_variables");
-@import url('@global/styles/_semantics');
+@import url("@global/styles/_variables.css");
+@import url('@global/styles/_semantics.css');
 
 
 .QrAuth {
@@ -26,7 +26,6 @@
     font-weight: 500;
     color: var(--neutral-600);
     font-family: monospace;
-    text-shadow: var(--shadow-text-highlight);
     line-height: 1.35;
     letter-spacing: .5px;
 }

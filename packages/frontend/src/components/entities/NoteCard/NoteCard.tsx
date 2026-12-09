@@ -1,18 +1,19 @@
-import { LucideFileText } from "lucide-react"
-import { colord } from "@lib/colord"
-import Stack from "../Stack/Stack"
-import Text from "../Text/Text"
-import SegmentedPicker from "../SegmentedPicker/SegmentedPicker"
-import Surface from "../Surface/Surface"
-import type { NoteCardProps } from "./NoteCard.types"
-import Tag from "../Tag/Tag"
-import EditorView from "../Editor/components/EditorView/EditorView"
-import { useEditor } from "@tiptap/react"
-import { baseExtensions } from "@showcase-mono/backend/shared/editor/editor.extensions"
+import { colord } from "@lib/colord";
+import Stack from "../Stack/Stack";
+import Text from "../Text/Text";
+import Surface from "../Surface/Surface";
+import type { NoteCardProps } from "./NoteCard.types";
+import Tag from "../Tag/Tag";
+import EditorView from "../Editor/components/EditorView/EditorView";
+import { useEditor } from "@tiptap/react";
+import { baseExtensions } from "@showcase-mono/backend/shared/editor/editor.extensions";
+import stylesObj from "./NoteCard.module.css";
+import Grid from "../Grid/Grid";
+import { DEFAULT_HSL_COLOR } from "../_shared/system.constants";
 
 const NoteCard = (props: NoteCardProps) => {
     const { hasSurface = true } = props;
-    const isCardCompact = props.label || props.project || props.task;
+    const hasInfo = props.label || props.project || props.task;
 
     const editor = useEditor({
         immediatelyRender: true,
@@ -21,76 +22,138 @@ const NoteCard = (props: NoteCardProps) => {
         extensions: baseExtensions,
         editorProps: {
             attributes: {
-                style: 'outline: none;',
+                style: "outline: none;",
             },
         },
     });
 
-    const componentRender = <>
-        {
-            props.label ?
-                <Stack direction='row' justify='space-between'>
-                    <Stack direction='row' gap='sm' align='center'>
-                        <LucideFileText size="24" color="var(--warm-green-500)" style={{ flexShrink: 0 }} />
-                        <Text truncate size={5} color="var(--warm-green-700)" weight='bolder'>{props.label}</Text>
-                    </Stack>
-                    {props.toolbar}
-                </Stack>
-                : props.toolbar
-        }
-        <EditorView editor={editor} compact={true} />
-        <Stack gap='sm'>
-            {
-                props.task &&
-                <SegmentedPicker label='Task:' justify='space-between'>
-                    <Text width='fit-content' weight='bold' color='var(--warm-green-700)'>{props.task.label}</Text>
-                </SegmentedPicker>
-            }
-            {
-                props.project &&
-                <SegmentedPicker label='Project:' justify='space-between'>
-                    <Tag color={props.project.color} type="priority">
-                        <Text
-                            width='fit-content'
-                            weight='bold'
-                            color={
-                                colord(props.project.color).contrast("#ffffff")
-                                    >= colord(props.project.color).contrast("#1a1a1a")
-                                    ? "var(--monochrome-100)"
-                                    : "var(--monochrome-800)"
-                            }
-                        >
-                            {props.project.label}
-                        </Text>
-                    </Tag>
-                </SegmentedPicker>
-            }
-        </Stack>
-    </>;
-
-
-    const stackWrapperComponent = <>
-        {
-            isCardCompact ?
-                <Stack direction='column'>
-                    {componentRender}
-                </Stack>
-                : componentRender
-        }
-    </>
-        ;
-
-    return hasSurface
-        ? <Surface
+    return hasSurface ? (
+        <Surface
             data-interactive
             cornerRadius="sm"
             overflow="hidden"
-            height='33vh'
-            padding='none'
+            height="20rem"
+            padding="none"
         >
-            {stackWrapperComponent}
+            <div className={stylesObj.noteCard}>
+                <EditorView
+                    editor={editor}
+                    compact
+                    overflow="hidden"
+                />
+                <div className={stylesObj.infoOverlay}>
+                    <Stack
+                        direction="column"
+                        gap="lg"
+                        align="stretch"
+                        justify="center"
+                        height="max"
+                    >
+                        {
+                            !hasInfo && (
+                                <Stack direction="row" justify="center">
+                                    <Text size={4} color="var(--monochrome-700)">
+                                        No additional info
+                                    </Text>
+                                </Stack>
+                            )
+                        }
+                        {                        
+                            hasInfo &&
+                            <Stack direction="row" justify="center">
+                                <Text
+                                    truncate
+                                    wrap
+                                    truncateAfter={3}
+                                    size={4}
+                                    color={props.label ? "var(--monochrome-700)" : "var(--monochrome-500)"}
+                                    weight="bolder"
+                                >
+                                    {props.label || "No label"}
+                                </Text>
+                                {props.toolbar}
+                            </Stack>}
+                        
+                        <Stack
+                            direction="column"
+                            justify="center"
+                            gap="sm"
+                        >
+                            <Grid
+                                gap="none"
+                                columns={2}
+                                height="fit"
+                                alignItems="center"
+                                justifyItems="center"
+                            >
+                                <Text
+                                    truncate
+                                    wrap
+                                    truncateAfter={3}
+                                    size={5}
+                                    color={"var(--monochrome-700)"}
+                                    weight="bolder"
+                                >
+                                    Task:
+                                </Text>
+                                <Text
+                                    align="center"
+                                    width="fit-content"
+                                    size={5}
+                                    weight="bold"
+                                    color={props.task ? "var(--monochrome-700)" : "var(--monochrome-500)"}
+                                >
+                                    {props?.task?.label ?? "No task"}
+                                </Text>
+                            </Grid>
+                            <Grid
+                                gap="none"
+                                columns={2}
+                                height="fit"
+                                alignItems="center"
+                                justifyItems="center"
+                            >
+                                <Text
+                                    truncate
+                                    wrap
+                                    truncateAfter={3}
+                                    size={5}
+                                    color="var(--monochrome-700)"
+                                    weight="bolder"
+                                >
+                                    Project:
+                                </Text>
+                                <Tag color={props?.project?.color ?? DEFAULT_HSL_COLOR.color} type="priority">
+                                    <Text
+                                        width="fit-content"
+                                        weight="bold"
+                                        color={
+                                            !props.project 
+                                                ? "var(--monochrome-100)"
+                                                : (
+                                                    colord(props.project.color).contrast("#ffffff") >=
+                                                    colord(props.project.color).contrast("#1a1a1a")
+                                                        ? "var(--monochrome-100)"
+                                                        : "var(--monochrome-800)"
+                                                )
+                                        }
+                                    >
+                                        {props?.project?.label ?? 'No project'}
+                                    </Text>
+                                </Tag>
+                            </Grid>
+                        </Stack>
+                    </Stack>
+                </div>
+            </div>
         </Surface>
-        : stackWrapperComponent
-}
+    ) : (
+        <EditorView
+            editor={editor}
+            compact
+            overflow="hidden"
+        />
+    ); // ???
+};
 
 export default NoteCard;

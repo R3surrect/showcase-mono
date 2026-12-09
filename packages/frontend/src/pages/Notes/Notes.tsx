@@ -128,6 +128,7 @@ export const Component = () => {
         register,
         control,
         setValue,
+        tasks,
         isProjectsLoading,
         isTasksLoading,
         projectTasks,
@@ -181,6 +182,9 @@ export const Component = () => {
                             data => <NoteCard
                                 key={data.id}
                                 content={data.content}
+                                label={data.label}
+                                project={data.project}
+                                task={data.task}
                             />
                         )
                     }
@@ -242,7 +246,11 @@ export const Component = () => {
                                             disabled={field.disabled}
                                             value={String(field.value ?? 0)}
                                             labelText="Task"
-                                            setValue={(raw) => field.onChange(toId(raw))}
+                                            setValue={(raw) => {
+                                                const id = toId(raw);
+                                                field.onChange(id);
+                                                setValue('projectId', tasks.find(task => task.id === id)?.projectId)
+                                            }}
                                         >
                                             <Option
                                                 emoji={String.fromCodePoint(0x1F4E5)}
@@ -266,7 +274,7 @@ export const Component = () => {
                                 />
 
                                 <EditorToolbar editor={editor} />
-                                <EditorView editor={editor} compact />
+                                <EditorView editor={editor} />
 
                                 <Button
                                     variant="accent"

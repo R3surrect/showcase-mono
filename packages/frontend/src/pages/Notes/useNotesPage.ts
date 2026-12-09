@@ -103,6 +103,7 @@ export const useNotesPage = () => {
         setValue,
         isProjectsLoading,
         isTasksLoading,
+        tasks,
         projectTasks,
         projects,
         editor,

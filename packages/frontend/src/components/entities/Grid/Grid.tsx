@@ -27,7 +27,7 @@ const Grid = ({
         data-height={height}
     >
         {children}
-    </div >
+    </div>
 }
 
 export default Grid;

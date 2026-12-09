@@ -1,12 +1,13 @@
 @import url('@global/styles/_breakpoints.css');
+@import url('@global/styles/_semantics.css');
 
 .gridWrapper {
-    display: grid;
-    gap: var(--grid-gap, 0);
+    display       : grid;
+    gap           : var(--grid-gap, 0);
     grid-auto-rows: var(--grid-auto-rows, min-content);
-    align-items: var(--grid-align-items, start);
-    justify-items: var(--grid-justify-items, start);
-    height: var(--grid-height, fit-content);
+    align-items   : var(--grid-align-items, start);
+    justify-items : var(--grid-justify-items, start);
+    height        : var(--grid-height, fit-content);
 }
 
 .gridWrapper[data-height='fit']{ height: fit-content }
