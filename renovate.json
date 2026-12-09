@@ -22,7 +22,9 @@
         "minor",
         "patch"
       ],
-      "automerge": true
+      "automerge": false
     }
-  ]
+  ],
+  "automerge": false,
+  "platformAutomerge": false,
 }
