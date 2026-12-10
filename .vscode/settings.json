@@ -4,14 +4,14 @@
     ],
     "eslint.format.enable": true,
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.formatOnSave": true,
+    "editor.formatOnSave": false,
     "eslint.workingDirectories": [
         {
             "mode": "auto"
         }
     ],
     "[typescriptreact]": {
-        "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+        "editor.defaultFormatter": "vscode.typescript-language-features"
     },
     "eslint.rules.customizations": [
         {
