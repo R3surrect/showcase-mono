@@ -1,4 +1,3 @@
-// For more info, see https://github.com
 import storybook from "eslint-plugin-storybook";
 
 import js from '@eslint/js';
@@ -13,7 +12,12 @@ export default defineConfig([
   globalIgnores(['dist', '**/*.css']),
 
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  ...tseslint.configs.recommended.map(
+    config => ({
+      ...config,
+      files: ['**/*.{ts,tsx}'],
+    })
+  ),
 
   {
     files: ['**/*.{ts,tsx}'],
@@ -25,6 +29,10 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      }
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -32,12 +40,12 @@ export default defineConfig([
 
       'react-hooks/refs': 'off',
 
-      '@stylistic/indent': ['warn', 4],
-      '@stylistic/jsx-indent-props': ['warn', 4],
+      // '@stylistic/indent': ['warn', 4],
+      // '@stylistic/jsx-indent-props': ['warn', 4],
       '@stylistic/jsx-max-props-per-line': ['warn', { maximum: { single: 2, multi: 1 } }],
       '@stylistic/jsx-first-prop-new-line': ['warn', 'multiline'],
       '@stylistic/jsx-closing-bracket-location': ['warn', 'line-aligned'],
-      '@stylistic/jsx-closing-tag-location': 'warn',
+      // '@stylistic/jsx-closing-tag-location': 'warn',
 
     },
   },
