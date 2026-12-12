@@ -1,9 +1,9 @@
+import clsx from 'clsx';
+import { colord } from "@lib/colord"
 import type { SurfaceProps, SurfaceVars } from '@/components/entities/Surface/Surface.types';
 import stylesObj from './Surface.module.css';
-import clsx from 'clsx';
 import { motion } from 'motion/react';
 import { AXIS_SIZE_TYPES, DEFAULT_HSL_COLOR } from '../_shared/system.constants';
-import { colord } from "@lib/colord"
 
 const AXIS_SIZE_SET = new Set<string>(AXIS_SIZE_TYPES);
 
@@ -18,6 +18,7 @@ const Surface = ({
     width = 'max',
     overflow = 'auto',
     padding = 'md',
+    position = 'static',
     ...props
 }: SurfaceProps) => {
     const isHeightCustomValue = !AXIS_SIZE_SET.has(height);
@@ -25,6 +26,7 @@ const Surface = ({
     const style: SurfaceVars = {
         '--surface-color': color || colord(DEFAULT_HSL_COLOR.color).toHslString(),
         '--surface-overflow': overflow,
+        '--surface-position': position,
         ...(isHeightCustomValue && { '--surface-height': height }),
         ...(isWidthCustomValue && { '--surface-width': width }),
     };
