@@ -1,0 +1,12 @@
+.option {
+    transition: .3s;
+    background-color: transparent;
+    border-radius: var(--border-radius-4);
+    outline: none;
+    padding: .3rem .5rem;
+    cursor: pointer;
+}
+
+.option:hover {
+    background-color: var(--option-color, var(--neutral-400));
+}

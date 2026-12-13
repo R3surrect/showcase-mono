@@ -22,19 +22,6 @@
     color: var(--neutral-600)
 }
 
-.select option {
-    transition: .3s;
-    background-color: transparent;
-    border-radius: var(--border-radius-10);
-    outline: none;
-    padding: .3rem .5rem;
-}
-
-.select option:hover {
-    background-color: var(--neutral-400);
-    color: var(--neutral-0)
-}
-
 .select selectedcontent {
     display: flex;
     align-items: center;
