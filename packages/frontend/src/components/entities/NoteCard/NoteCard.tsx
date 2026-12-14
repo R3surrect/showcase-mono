@@ -1,4 +1,4 @@
-import { colord } from "@lib/colord";
+import { getBackgroundColor, getForegroundColor } from "@lib/colord";
 import Stack from "../Stack/Stack";
 import Text from "../Text/Text";
 import Surface from "../Surface/Surface";
@@ -9,7 +9,6 @@ import { useEditor } from "@tiptap/react";
 import { baseExtensions } from "@showcase-mono/backend/shared/editor/editor.extensions";
 import stylesObj from "./NoteCard.module.css";
 import Grid from "../Grid/Grid";
-import { DEFAULT_HSL_COLOR } from "../_shared/system.constants";
 
 const NoteCard = (props: NoteCardProps) => {
     const { hasSurface = true } = props;
@@ -27,19 +26,20 @@ const NoteCard = (props: NoteCardProps) => {
         },
     });
 
-    return hasSurface ? (
-        <Surface
-            data-interactive
-            cornerRadius="sm"
-            overflow="hidden"
-            height="20rem"
-            padding="none"
-        >
-            <div className={stylesObj.noteCard}>
+    return hasSurface ?
+        <div className={stylesObj.noteCard}>
+            {props.toolbar}
+            <Surface
+                cornerRadius="sm"
+                overflow="hidden"
+                height="20rem"
+                padding="sm"
+                position="relative"
+            >
                 <EditorView
                     editor={editor}
-                    compact
                     overflow="hidden"
+                    compact
                 />
                 <div className={stylesObj.infoOverlay}>
                     <Stack
@@ -55,25 +55,25 @@ const NoteCard = (props: NoteCardProps) => {
                                     <Text size={4} color="var(--monochrome-700)">
                                         No additional info
                                     </Text>
+                                    {props.toolbar}
                                 </Stack>
                             )
                         }
-                        {                        
+                        {
                             hasInfo &&
                             <Stack direction="row" justify="center">
                                 <Text
-                                    truncate
-                                    wrap
                                     truncateAfter={3}
                                     size={4}
-                                    color={props.label ? "var(--monochrome-700)" : "var(--monochrome-500)"}
-                                    weight="bolder"
+                                    color="var(--monochrome-700)"
+                                    weight="bold"
+                                    truncate
+                                    wrap
                                 >
                                     {props.label || "No label"}
                                 </Text>
                                 {props.toolbar}
                             </Stack>}
-                        
                         <Stack
                             direction="column"
                             justify="center"
@@ -101,7 +101,7 @@ const NoteCard = (props: NoteCardProps) => {
                                     width="fit-content"
                                     size={5}
                                     weight="bold"
-                                    color={props.task ? "var(--monochrome-700)" : "var(--monochrome-500)"}
+                                    color="var(--monochrome-700)"
                                 >
                                     {props?.task?.label ?? "No task"}
                                 </Text>
@@ -123,37 +123,40 @@ const NoteCard = (props: NoteCardProps) => {
                                 >
                                     Project:
                                 </Text>
-                                <Tag color={props?.project?.color ?? DEFAULT_HSL_COLOR.color} type="priority">
-                                    <Text
-                                        width="fit-content"
-                                        weight="bold"
-                                        color={
-                                            !props.project 
-                                                ? "var(--monochrome-100)"
-                                                : (
-                                                    colord(props.project.color).contrast("#ffffff") >=
-                                                    colord(props.project.color).contrast("#1a1a1a")
-                                                        ? "var(--monochrome-100)"
-                                                        : "var(--monochrome-800)"
-                                                )
-                                        }
-                                    >
-                                        {props?.project?.label ?? 'No project'}
-                                    </Text>
-                                </Tag>
+                                {
+                                    props.project ?
+                                        <Tag color={getBackgroundColor(props.project.color).toHsl()} type="priority">
+                                            <Text
+                                                width="fit-content"
+                                                weight="bold"
+                                                color={getForegroundColor(props.project.color).toHslString()}
+                                            >
+                                                {props.project.label}
+                                            </Text>
+                                        </Tag>
+                                        : <Text
+                                            width="fit-content"
+                                            weight="bold"
+                                            color='var(--monochrome-800)'
+                                        >
+                                            No project
+                                        </Text>
+                                }
                             </Grid>
                         </Stack>
                     </Stack>
                 </div>
-            </div>
-        </Surface>
-    ) : (
-        <EditorView
-            editor={editor}
-            compact
-            overflow="hidden"
-        />
-    ); // ???
+                <div className={stylesObj.fade}></div>
+            </Surface>
+        </div>
+        : <div className={stylesObj.wrapper}>
+            {props.toolbar}
+            <EditorView
+                editor={editor}
+                compact
+                overflow="hidden"
+            />
+        </div>
 };
 
 export default NoteCard;

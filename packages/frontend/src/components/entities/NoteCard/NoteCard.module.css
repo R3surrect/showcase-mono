@@ -1,13 +1,16 @@
 @import url('@global/styles/_variables.css');
+@import url('@global/styles/_semantics.css');
 
 .noteCard {
     transition: .3s;
     position: relative;
     height: 100%;
     overflow: hidden;
+    cursor: pointer;
 }
 
 .infoOverlay {
+
     transition: .3s;
     position: absolute;
     width: 100%;
@@ -20,14 +23,13 @@
     background-color: color-mix(in srgb, var(--lite-white), transparent var(--opacity-high));
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    z-index: 1;
 }
 
 .infoOverlay:hover {
     opacity: 1;
 }
 
-.noteCard::after {
+.fade {
     content: "";
     position: absolute;
     bottom: 0;
@@ -38,5 +40,11 @@
     height: 32px;
     background: linear-gradient(to top,
             rgba(255, 255, 255, 1) 15%,
-            rgba(255, 255, 255, 0) 100%);
+            rgba(255, 255, 255, 0) 100%
+    );
+}
+
+.wrapper {
+    padding: 20px;
+    position: relative;
 }
