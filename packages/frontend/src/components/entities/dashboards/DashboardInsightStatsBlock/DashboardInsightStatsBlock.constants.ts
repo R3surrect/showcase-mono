@@ -1,19 +1,12 @@
-import {
-    LucideAward,
-    LucideCalendarCheck,
-    LucideFlame,
-    LucideTrendingUp,
-} from 'lucide-react'
+import { LucideAward, LucideCalendarCheck, LucideFlame, LucideTrendingUp } from 'lucide-react'
 import type { DashboardStatBlockFullProps } from '../DashboardStatBlockFull/DashboardStatBlockFull.types'
 import type { DashboardStatBlockMinimalProps } from '../DashboardStatBlockMinimal/DashboardStatBlockMinimal.types'
 
 export const insightsStatsMock: DashboardStatBlockFullProps[] = [
     {
         id: '40',
-        iconObj: {
-            icon: LucideFlame,
-            color: 'var(--warm-red-400)',
-        },
+        icon: LucideFlame,
+        color: 'var(--warm-red-400)',
         label: 'Последние 7 дней',
         value: '6',
         valueLabel: 'задач выполнено',
@@ -22,10 +15,8 @@ export const insightsStatsMock: DashboardStatBlockFullProps[] = [
     },
     {
         id: '49',
-        iconObj: {
-            icon: LucideCalendarCheck,
-            color: 'var(--neutral-400)',
-        },
+        icon: LucideCalendarCheck,
+        color: 'var(--neutral-400)',
         label: 'Задачи с дедлайном',
         value: '25',
         valueLabel: 'из 25',
@@ -34,20 +25,16 @@ export const insightsStatsMock: DashboardStatBlockFullProps[] = [
     },
     {
         id: '31',
-        iconObj: {
-            icon: LucideAward,
-            color: 'var(--cold-blue-gray-400)',
-        },
+        icon: LucideAward,
+        color: 'var(--cold-blue-gray-400)',
         label: 'Лидер по задачам',
         value: '📱 Мобильное приложение',
         subtitle: '9 задач · 44% выполнено',
     },
     {
         id: '25',
-        iconObj: {
-            icon: LucideTrendingUp,
-            color: 'var(--cold-blue-gray-400)',
-        },
+        icon: LucideTrendingUp,
+        color: 'var(--cold-blue-gray-400)',
         label: 'Самый продуктивный',
         value: '✨ Ребрендинг',
         subtitle: '50% задач завершены',

@@ -25,13 +25,16 @@ const DashboardInsightStatsBlock = () => {
                 ))}
             </Grid>
 
-            <Stack direction='row' align='center' gap='sm'>
+            <Stack
+                direction='row'
+                align='center'
+                gap='sm'
+            >
                 {
                     insightsStatsBottomMock.map(item => (
                         <DashboardStatBlockMinimal
                             key={item.id}
                             variant='outline'
-                            isAnimated={true}
                             title={item.title}
                             value={item.value.toString()}
                             subtitle={item.subtitle}

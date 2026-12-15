@@ -1,7 +1,7 @@
-import type { LucideIcon } from "lucide-react";
 import type { BaseAlignment, Justify } from "@components/entities/_shared/system.types";
 import type { HTMLMotionProps } from "motion/react";
 import type { Variants } from "@components/entities/Surface/Surface.types";
+import type { LucideIcon } from "lucide-react";
 
 export interface DashboardStatBlockFullProps extends Omit<HTMLMotionProps<'div'>, 'style' | 'className'> {
     label: string;
@@ -10,7 +10,8 @@ export interface DashboardStatBlockFullProps extends Omit<HTMLMotionProps<'div'>
     valueLabel?: string;
     subtitle: string;
     alignment?: BaseAlignment;
-    iconObj: { icon: LucideIcon; color: string }
+    icon: LucideIcon;
+    color: string;
     justify?: Justify;
     variant?: Variants;
     iconPosition?: Omit<BaseAlignment, 'center'>;
