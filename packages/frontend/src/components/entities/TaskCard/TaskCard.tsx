@@ -1,5 +1,5 @@
-import { colord } from "@lib/colord"
 import dayjs from "dayjs"
+import { colord, getBackgroundColor, getForegroundColor } from "@lib/colord"
 import Stack from "../Stack/Stack"
 import Surface from "../Surface/Surface"
 import Tag from "../Tag/Tag"
@@ -14,14 +14,27 @@ const TaskCard = (props: TaskCardProps) => {
     const { data: statusTag } = useGetTagByIdQuery(props.statusTagId);
     const { data: priorityTag } = useGetTagByIdQuery(props.priorityTagId);
 
-    const Component = <Stack gap="none" width="max">
-        <Stack direction="row" justify="space-between" align="center">
-            <Text weight="bolder" color="var(--neutral-850)" size={4}>
+    const Component = <Stack gap="lg" width="max">
+        <Stack
+            direction="row"
+            justify="space-between"
+            align="center"
+            gap="sm"
+        >
+            <Text
+                weight="bolder"
+                color="var(--neutral-850)"
+                size={4}
+            >
                 {props.label}
             </Text>
-            <Stack direction="row" gap="sm" align="center">
-                {statusTag &&
-                    <Tag
+            <Stack
+                direction="row"
+                gap="sm"
+                align="center"
+            >
+                {
+                    statusTag && <Tag
                         data-interactive
                         {...statusTag}
                         type="default"
@@ -42,20 +55,19 @@ const TaskCard = (props: TaskCardProps) => {
                     </Tag>
                 }
                 {
-                    priorityTag &&
-                    <Tag
+                    priorityTag && <Tag
                         data-interactive
                         {...priorityTag}
                         isSystem={priorityTag.category.toLowerCase().trim() === 'system'}
-                        color={colord(priorityTag.color).saturate(-0.15).toHsl()}
+                        color={getBackgroundColor(priorityTag.color).toHsl()}
                         width="130px"
                     >
                         <Text
-                            color="white"
+                            color={getForegroundColor(priorityTag.color).toHslString()}
                             as="span"
                             title={priorityTag.label}
                             size={6}
-                            weight="bolder"
+                            weight="bold"
                         >
                             {priorityTag.label}
                         </Text>
@@ -75,7 +87,7 @@ const TaskCard = (props: TaskCardProps) => {
         </Stack>
         <Stack
             direction="column"
-            gap="md"
+            gap="lg"
         >
             <Text
                 color="var(--neutral-750)"
@@ -84,9 +96,9 @@ const TaskCard = (props: TaskCardProps) => {
             >
                 {props.details}
             </Text>
-            <Stack direction="row" gap="sm">
-                {
-                    props.tags.length > 0 && <SegmentedPicker>
+            {
+                props.tags.length > 0 && <Stack direction="row" gap="sm">
+                    <SegmentedPicker>
                         {
                             props.tags.map((tag) => (
                                 <Tag
@@ -95,18 +107,22 @@ const TaskCard = (props: TaskCardProps) => {
                                     onEditAction={() => console.log('delete')}
                                     key={tag.id}
                                     id={tag.id}
-                                    color={colord({ ...tag.color, l: 40 }).toHsl()}
+                                    color={getBackgroundColor(tag.color).toHsl()}
                                     type="default"
                                 >
-                                    <Text size={6} weight="bold" color={colord(tag.color).toHslString()}>
+                                    <Text
+                                        size={6}
+                                        weight="bold"
+                                        color={getForegroundColor(tag.color).toHslString()}
+                                    >
                                         {tag.label}
                                     </Text>
                                 </Tag>
                             ))
                         }
                     </SegmentedPicker>
-                }
-            </Stack>
+                </Stack>
+            }
         </Stack>
     </Stack>
 
