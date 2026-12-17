@@ -3,11 +3,17 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "esnext",
     "useDefineForClassFields": true,
-    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
-    "types": ["vite/client", "node"],
+    "types": [
+      "vite/client",
+      "node"
+    ],
     "skipLibCheck": true,
-
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -15,7 +21,6 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
@@ -23,25 +28,61 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-
     /* Alias */
     "paths": {
-      "@/*": ["./src/*"],
-      "@components/*": ["./src/components/*"],
-      "@pages/*": ["./src/pages/*"],
-      "@global/*": ["./src/global/*"],
-      "@common/*": ["./src/common/*"],
-      "@store/*": ["./src/store/*"],
-      "@types/*": ["./src/types/*"],
-      "@interfaces/*": ["./src/interfaces/*"],
-      "@validation/*": ["./src/validation/*"],
-      "@assets/*": ["./src/assets/*"],
-      "@routes/*": ["./src/routes/*"],
-      "@lib/*": ["./lib/*"],
-      "@showcase-mono/backend": ["../backend/src/app.ts"],
-      "@showcase-mono/backend/*": ["../backend/src/*"],
+      "@/*": [
+        "./src/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@pages/*": [
+        "./src/pages/*"
+      ],
+      "@global/*": [
+        "./src/global/*"
+      ],
+      "@common/*": [
+        "./src/common/*"
+      ],
+      "@store/*": [
+        "./src/store/*"
+      ],
+      "@types/*": [
+        "./src/types/*"
+      ],
+      "@interfaces/*": [
+        "./src/interfaces/*"
+      ],
+      "@validation/*": [
+        "./src/validation/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ],
+      "@routes/*": [
+        "./src/routes/*"
+      ],
+      "@lib/*": [
+        "./lib/*"
+      ],
+      "@showcase-mono/backend": [
+        "../backend/src/app.ts"
+      ],
+      "@showcase-mono/backend/*": [
+        "../backend/src/*"
+      ],
     }
   },
-  "include": ["src/**/*", "src", "vite.config.ts", "../backend/src/**/*", "tools/**/*"],
-  "exclude": ["node_modules"]
+  "include": [
+    "src/**/*",
+    "src",
+    "vite.config.ts",
+    "../backend/src/**/*",
+    "tools/**/*",
+    "lib"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

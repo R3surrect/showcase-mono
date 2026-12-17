@@ -5,7 +5,7 @@ import type { TextProps, TextVars } from '@/components/entities/Text/Text.types'
 const Text = <T extends ElementType = 'p'>({
     as,
     weight = 'bolder',
-    color = 'var(--monochrome-800)',
+    color = 'var(--monochrome-900)',
     size = 6,
     children,
     align = 'start',

@@ -1,7 +1,14 @@
 import { Controller } from 'react-hook-form';
+import {
+    LucideArchive,
+    LucideArchiveArrowUp,
+    LucideCheckCircle2,
+    LucidePencil,
+    LucidePlusCircle,
+    LucideTrash
+} from 'lucide-react';
 import { ContentHeader } from '@/components/entities/ContentHeader/ContentHeader';
 import Stack from '@/components/entities/Stack/Stack';
-import { LucideCheckCircle2, LucidePlusCircle } from 'lucide-react';
 import Button from '@/components/entities/Button/Button';
 import Banner from '@/components/entities/Banner/Banner';
 import Text from '@/components/entities/Text/Text';
@@ -17,100 +24,9 @@ import EditorToolbar from '@/components/entities/Editor/components/EditorToolbar
 import EditorView from '@/components/entities/Editor/components/EditorView/EditorView';
 import { useNotesPage } from './useNotesPage';
 import { hintId } from './Notes.constants';
-
-// const MOCK_NOTE_CARDS = [
-//     {
-//         id: 'note-1',
-//         title: "Discuss stealth approach and archer support with Legolas",
-//         details: "Hold a tactical briefing with Legolas as part of the Ascend to Mordor initiative. Confirm his scouting findings along the border of Mordor, align on the safest path toward Mount Doom, and ensure our long-range defense and ranged cover are fully coordinated before the final push.",
-//         color: { h: 230, s: 80, l: 56 },
-//         task: { label: 'Scouting & Recon' },
-//         project: {
-//             label: "💍 Ascend to Mordor",
-//             color: { h: 160, s: 50, l: 50 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-2',
-//         title: "Audit lembas bread rations and water supplies",
-//         details: "Check remaining inventory with Samwise before crossing the Dead Marshes. Ensure enough provisions are packed for the final stretch without slowing down our pace.",
-//         color: { h: 40, s: 90, l: 50 },
-//         task: { label: 'Provisions' },
-//         project: {
-//             label: "💍 Ascend to Mordor",
-//             color: { h: 160, s: 50, l: 50 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-3',
-//         title: "Reforge Narsil into Andúril",
-//         details: "Coordinate with the Elven smiths in Rivendell. Verify the inscriptions on the blade and schedule the handover ceremony with Aragorn.",
-//         color: { h: 200, s: 15, l: 45 },
-//         task: { label: 'Equipment' },
-//         project: {
-//             label: "👑 Return of the King",
-//             color: { h: 280, s: 60, l: 55 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-4',
-//         title: "Beacon lighting protocol for Gondor",
-//         details: "Confirm watchtower shifts along the White Mountains. Ensure dry firewood and oil reserves are stocked at Amon Dîn and Eilenach in case Minas Tirith calls for aid.",
-//         color: { h: 10, s: 85, l: 55 },
-//         task: { label: 'Emergency Comms' },
-//         project: {
-//             label: "🔥 Defense of Minas Tirith",
-//             color: { h: 15, s: 80, l: 50 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-5',
-//         title: "Review Minas Tirith archive scrolls",
-//         details: "Research Isildur's account of the One Ring. Look for specific mentions of the markings that appear when the band is exposed to fire.",
-//         color: { h: 0, s: 0, l: 0 }, // Чистый черный HSL
-//         task: { label: 'Lore Research' },
-//         project: {
-//             label: "🧙‍♂️ White Council",
-//             color: { h: 210, s: 20, l: 70 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-6',
-//         title: "Negotiate eagle airlift contingency",
-//         details: "Send a moth messenger to Gwaihir. Establish extraction coordinates near the Black Gate in case ground retreat becomes impossible.",
-//         color: { h: 190, s: 75, l: 48 },
-//         task: { label: 'Extraction Plan' },
-//         project: {
-//             label: "💍 Ascend to Mordor",
-//             color: { h: 160, s: 50, l: 50 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     },
-//     {
-//         id: 'note-7',
-//         title: "Fortify Helm's Deep outer wall",
-//         details: "Inspect the drainage culvert at the base of the Deeping Wall. Reinforce the gatehouse with heavy timber beams before Saruman's vanguard arrives.",
-//         color: { h: 120, s: 45, l: 40 },
-//         task: { label: 'Fortifications' },
-//         project: {
-//             label: "🐎 Rohan Defense",
-//             color: { h: 95, s: 55, l: 45 },
-//         },
-//         hasSurface: true,
-//         toolbar: null
-//     }
-// ];
+import Toolbar from '@/components/entities/Toolbar/Toolbar';
+import { COLORS } from '@global/styles/ts/variables';
+import PopoverToolbarItem from '@/components/entities/Toolbar/components/PopoverToolbarItem';
 
 const toId = (raw: string) => (raw === '0' ? undefined : Number(raw));
 
@@ -147,13 +63,18 @@ export const Component = () => {
                         variant={"outline"}
                         onClick={() => setIsModalOpen(true)}
                     >
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucidePlusCircle />
                             Create
                         </Stack>
                     </Button>
                 </ContentHeader>
-                {!isDismissed &&
+                {
+                    !isDismissed &&
                     <Banner
                         isClosable
                         variant="hint"
@@ -185,6 +106,17 @@ export const Component = () => {
                                 label={data.label}
                                 project={data.project}
                                 task={data.task}
+                                toolbar={
+                                    <Toolbar toolbarAnchor='rt' popoverAnchor='bottom'>
+                                        <Surface cornerRadius='xs'>
+                                            <Stack>
+                                                <PopoverToolbarItem icon={data.isArchived ? LucideArchiveArrowUp : LucideArchive} label={data.isArchived ? 'Unarchive' : 'Archive'} />
+                                                <PopoverToolbarItem icon={LucidePencil} label='Edit' />
+                                                <PopoverToolbarItem icon={LucideTrash} label='Delete' color={COLORS.warmRed400} isSolid />
+                                            </Stack>
+                                        </Surface>
+                                    </Toolbar>
+                                }
                             />
                         )
                     }
@@ -198,80 +130,87 @@ export const Component = () => {
                             <Stack direction='column'>
 
                                 <Input labelText='Label' {...register('label')} />
+                                <Stack
+                                    direction='row'
+                                    width='max'
+                                    align='center'
+                                >
+                                    <Controller
+                                        name="projectId"
+                                        control={control}
+                                        render={({ field }) => (
+                                            <Select
+                                                name={field.name}
+                                                onBlur={field.onBlur}
+                                                ref={field.ref}
+                                                disabled={field.disabled}
+                                                value={String(field.value ?? 0)}
+                                                labelText="Project"
+                                                setValue={(raw) => {
+                                                    field.onChange(toId(raw));
+                                                    setValue('taskId', undefined, { shouldDirty: true, shouldValidate: true })
+                                                }}
+                                            >
+                                                <Option
+                                                    emoji={String.fromCodePoint(0x1F4E5)}
+                                                    id={0}
+                                                    label="None"
+                                                    key={0}
+                                                />
+                                                {
+                                                    !isProjectsLoading &&
+                                                    projects.map(item =>
+                                                        <Option
+                                                            emoji={item.emoji}
+                                                            label={item.label}
+                                                            id={item.id}
+                                                            key={item.id}
+                                                            color={item.color}
+                                                        />
+                                                    )
+                                                }
+                                            </Select>
+                                        )}
+                                    />
+                                    <Controller
+                                        name="taskId"
+                                        control={control}
+                                        render={({ field }) => (
+                                            <Select
+                                                name={field.name}
+                                                onBlur={field.onBlur}
+                                                ref={field.ref}
+                                                disabled={field.disabled}
+                                                value={String(field.value ?? 0)}
+                                                labelText="Task"
+                                                setValue={(raw) => {
+                                                    const id = toId(raw);
+                                                    field.onChange(id);
+                                                    setValue('projectId', tasks.find(task => task.id === id)?.projectId)
+                                                }}
+                                            >
+                                                <Option
+                                                    emoji={String.fromCodePoint(0x1F4E5)}
+                                                    id={0}
+                                                    key={0}
+                                                    label="None"
+                                                />
+                                                {
+                                                    !isTasksLoading &&
+                                                    projectTasks.map(item =>
+                                                        <Option
+                                                            emoji='✏️'
+                                                            label={item.label}
+                                                            id={item.id}
+                                                            key={item.id}
+                                                        />
+                                                    )
+                                                }
+                                            </Select>
+                                        )}
+                                    />
 
-                                <Controller
-                                    name="projectId"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <Select
-                                            name={field.name}
-                                            onBlur={field.onBlur}
-                                            ref={field.ref}
-                                            disabled={field.disabled}
-                                            value={String(field.value ?? 0)}
-                                            labelText="Project"
-                                            setValue={(raw) => {
-                                                field.onChange(toId(raw));
-                                                setValue('taskId', undefined, { shouldDirty: true, shouldValidate: true })
-                                            }}
-                                        >
-                                            <Option
-                                                emoji={String.fromCodePoint(0x1F4E5)}
-                                                id={0}
-                                                label="None"
-                                                key={0}
-                                            />
-                                            {
-                                                !isProjectsLoading &&
-                                                projects.map(item =>
-                                                    <Option
-                                                        emoji={item.emoji}
-                                                        label={item.label}
-                                                        id={item.id}
-                                                        key={item.id}
-                                                    />
-                                                )
-                                            }
-                                        </Select>
-                                    )}
-                                />
-                                <Controller
-                                    name="taskId"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <Select
-                                            name={field.name}
-                                            onBlur={field.onBlur}
-                                            ref={field.ref}
-                                            disabled={field.disabled}
-                                            value={String(field.value ?? 0)}
-                                            labelText="Task"
-                                            setValue={(raw) => {
-                                                const id = toId(raw);
-                                                field.onChange(id);
-                                                setValue('projectId', tasks.find(task => task.id === id)?.projectId)
-                                            }}
-                                        >
-                                            <Option
-                                                emoji={String.fromCodePoint(0x1F4E5)}
-                                                id={0}
-                                                label="None"
-                                                key={0}
-                                            />
-                                            {
-                                                !isTasksLoading &&
-                                                projectTasks.map(item =>
-                                                    <Option
-                                                        emoji='✏️'
-                                                        label={item.label}
-                                                        id={item.id}
-                                                        key={item.id}
-                                                    />
-                                                )
-                                            }
-                                        </Select>
-                                    )}
-                                />
+                                </Stack>
 
                                 <EditorToolbar editor={editor} />
                                 <EditorView editor={editor} />

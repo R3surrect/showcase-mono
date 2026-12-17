@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import type { Direction, Size, Justify, AxisSizeVariations, Overflows } from "../_shared/system.types";
+import type { Direction, Size, Justify, AxisSizeVariations, Overflows, Positions } from "../_shared/system.types";
 import type { STACK_ALIGN_TYPES, STACK_WIDTH_TYPES } from "./Stack.constants";
 
 export interface StackProps {
@@ -13,6 +13,7 @@ export interface StackProps {
     ref?: Ref<HTMLDivElement>;
     height?: AxisSizeVariations;
     overflow?: Overflows;
+    position?: Positions;
 }
 
 export interface StackVars extends React.CSSProperties {
@@ -22,6 +23,7 @@ export interface StackVars extends React.CSSProperties {
     '--stack-justify'?: Justify;
     '--stack-overflow'?: Overflows;
     '--stack-width'?: string;
+    '--stack-position'?: Positions;
 }
 
 export type StackWidth = typeof STACK_WIDTH_TYPES[number];

@@ -1,8 +1,14 @@
-import { isValidElement } from "react";
+import { isValidElement, type CSSProperties } from "react";
 import type { OptionType } from "./Option.types";
 import EmojiPreview from "../../../Emoji/EmojiPreview/EmojiPreview";
 import Stack from "../../../Stack/Stack";
 import Text from "@/components/entities/Text/Text";
+import stylesObj from './Option.module.css';
+import { getBackgroundColor, getForegroundColor } from "@lib/colord";
+
+interface OptionStyles extends CSSProperties {
+    '--option-color'?: string;
+}
 
 const Option = (props: OptionType) => {
     if (props.variant === 'custom')
@@ -16,7 +22,15 @@ const Option = (props: OptionType) => {
             : <EmojiPreview emoji={props.emoji} />
         : null;
 
-    return <option value={props.id}>
+    const styles: OptionStyles = {
+        '--option-color': getBackgroundColor(props.color).toHslString(),
+    };
+
+    return <option
+        value={props.id}
+        className={stylesObj.option}
+        style={styles}
+    >
         <Stack
             direction="row"
             align="center"
@@ -24,7 +38,7 @@ const Option = (props: OptionType) => {
             width="max"
         >
             {props.emoji && emojiRender}
-            <Text>{props.label}</Text>
+            <Text color={getForegroundColor(props.color).toHslString()}>{props.label}</Text>
         </Stack>
     </option>
 };

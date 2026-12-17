@@ -10,7 +10,7 @@ const Select = ({ id, value, name, setValue, labelText, children }: SelectProps)
     const controlId = id || genId;
 
     return (
-        <Stack gap='sm' justify='space-between'>
+        <Stack gap='sm' justify='space-between' width='max'>
             {labelText && (
                 <Text
                     as='label'

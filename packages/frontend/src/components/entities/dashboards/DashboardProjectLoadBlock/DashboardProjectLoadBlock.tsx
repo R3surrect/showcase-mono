@@ -27,7 +27,11 @@ const DashboardProjectLoadBlock = () => {
             data={taskLoadBarMock}
             responsive
         >
-            <YAxis width='auto' {...axisProps} {...yAxisProps} />
+            <YAxis
+                width='auto'
+                {...axisProps}
+                {...yAxisProps}
+            />
             <XAxis dataKey='name' {...axisProps} />
             <Tooltip {...tooltipProps} />
             <Legend {...legendProps} />

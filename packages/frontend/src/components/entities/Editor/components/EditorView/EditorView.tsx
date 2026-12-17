@@ -10,7 +10,10 @@ const EditorView = ({ editor, compact = false, overflow = 'scroll', ...props }: 
     };
 
     const component = <EditorContent
-        className={clsx(stylesObj.editorView, compact && stylesObj.compact)}
+        className={clsx(
+            stylesObj.editorView,
+            compact && stylesObj.compact
+        )}
         editor={editor}
         style={style}
         {...props}
@@ -18,7 +21,7 @@ const EditorView = ({ editor, compact = false, overflow = 'scroll', ...props }: 
 
     return compact
         ? component
-        : <Surface>
+        : <Surface padding="md" cornerRadius="xs">
             {component}
         </Surface>
 }

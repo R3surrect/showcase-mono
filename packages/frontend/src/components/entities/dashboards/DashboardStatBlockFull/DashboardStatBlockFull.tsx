@@ -1,14 +1,15 @@
+import { colord } from "colord";
 import Heading from "@components/entities/Heading/Heading";
 import Stack from "@components/entities/Stack/Stack";
 import stylesObj from './DashboardStatBlockFull.module.css';
 import Text from "@components/entities/Text/Text";
 import Surface from "@components/entities/Surface/Surface";
 import type { DashboardStatBlockFullProps, IconColor } from "@/components/entities/dashboards/DashboardStatBlockFull/DashboardStatBlockFull.types";
-
-
+import { DEFAULT_HSL_COLOR } from "../../_shared/system.constants";
 
 const DashboardStatBlockFull = ({
-    iconObj,
+    icon: Icon,
+    color,
     isAnimated = false,
     label,
     value,
@@ -21,32 +22,40 @@ const DashboardStatBlockFull = ({
     iconHasContainer = true,
     ...props
 }: DashboardStatBlockFullProps) => {
-    const style: IconColor = { '--icon-color': iconObj?.color, }
 
-    const icon = <iconObj.icon
-        width={16}
-        strokeWidth={2.25}
-        height={16}
-        stroke={iconObj?.color}
-    />;
+    const style: IconColor = {
+        '--icon-color': color || colord(DEFAULT_HSL_COLOR.color).toHslString(),
+    }
 
-    const renderIcon = iconHasContainer ? <div
-        className={stylesObj.iconWrapper}
-        data-outline={variant === 'outline'}
-        style={style}
-    >
-        {icon}
-    </div >
-        : icon;
+    const iconProps = {
+        width: 16,
+        strokeWidth: 2.25,
+        height: 16,
+        stroke: color,
+    }
+
+    const renderIcon = iconHasContainer
+        ? <div
+            className={stylesObj.iconWrapper}
+            data-outline={variant === 'outline'}
+            style={style}
+        >
+            <Icon {...iconProps}/>
+        </div>
+        : <Icon {...iconProps}/>;
 
     return <Surface
         variant={variant}
         isAnimated={isAnimated}
-        color={iconObj.color}
         data-interactive
         {...props}
     >
-        <Stack direction="column" gap="sm" align={alignment} justify={justify}>
+        <Stack
+            direction="column"
+            gap="sm"
+            align={alignment}
+            justify={justify}
+        >
             <Stack
                 direction={iconPosition === 'start' ? 'row-reverse' : 'row'}
                 align="center"
@@ -54,7 +63,11 @@ const DashboardStatBlockFull = ({
                 gap="sm"
                 width="max"
             >
-                <Heading level={3} align={alignment} variant="secondary">
+                <Heading
+                    level={3}
+                    align={alignment}
+                    variant="secondary"
+                >
                     {label}
                 </Heading>
                 {renderIcon}
@@ -68,7 +81,7 @@ const DashboardStatBlockFull = ({
             </Text>
             {subtitle && <Text size={6}>{subtitle}</Text>}
         </Stack>
-    </Surface>
+           </Surface>
 }
 
 export default DashboardStatBlockFull;

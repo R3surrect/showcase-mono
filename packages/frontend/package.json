@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "type-check": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "parse-colors": "node ./src/scripts/parse-colors.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

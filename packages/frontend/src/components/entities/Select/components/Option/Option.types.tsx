@@ -1,18 +1,20 @@
+import type { HslColor } from "colord";
 import type { ReactNode } from "react";
+
+interface BaseOptionType {
+    id: number;
+    color?: HslColor;
+}
 
 interface DefaultOptionType {
     variant?: 'default';
-    id: number;
     emoji?: string | null;
     label: string;
 }
 
 interface CustomOptionType {
     variant: 'custom';
-    id: number;
     children: ReactNode;
 }
 
-export type OptionType =
-    | DefaultOptionType
-    | CustomOptionType;
+export type OptionType = BaseOptionType & (DefaultOptionType | CustomOptionType);

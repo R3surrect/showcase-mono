@@ -1,9 +1,8 @@
-@import url('@global/styles/_variables');
-@import url('@global/styles/_semantics');
+@import url('@global/styles/_variables.css');
+@import url('@global/styles/_semantics.css');
 
 .button {
     display: flex;
-    /* TODO Проверить необходимость проброса пропса выравнивания */
     justify-content: center;
     align-items: center;
     transition: opacity 0.2s ease, box-shadow 0.2s ease;
@@ -18,15 +17,15 @@
 }
 
 .accent {
-    background-color: var(--neutral-350);
-    color: var(--warm-gray-100);
+    background-color: var(--button-color, var(--neutral-350));
+    /* color: var(--warm-gray-100); */
     border: 1px solid transparent;
 }
 
 .outline {
     background-color: transparent;
-    border: 1px solid var(--neutral-350);
-    color: var(--neutral-350);
+    border: 1px solid var(--button-color, var(--neutral-350));
+    color: var(--button-color, var(--neutral-350));
 }
 
 .transparent {

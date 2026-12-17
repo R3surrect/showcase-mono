@@ -4,19 +4,22 @@
 
 .surface {
     /*TODO a11y */
-    outline: none;
-    min-height: 0;
-    padding: 1.25rem;
-    background: var(--lite-white);
-    border: 1px solid var(--neutral-400);
+    outline        : none;
+    min-height     : 0;
+    padding        : 1.25rem;
+    background     : var(--lite-white);
+    border         : 1px solid var(--neutral-400);
     backdrop-filter: blur(3.5rem);
-    transition: .3s;
+    transition     : .3s;
 
-    height: var(--surface-height, fit-content);
-    width: var(--surface-width, fit-content);
+    height  : var(--surface-height, fit-content);
+    width   : var(--surface-width, fit-content);
     overflow: var(--surface-overflow, auto);
+    position: var(--surface-position, static);
 }
 
+
+.surface[data-radius='none'] { border-radius: 0 }
 .surface[data-radius='xs'] { border-radius: var(--border-radius-4) }
 .surface[data-radius='sm'] { border-radius: var(--border-radius-10) }
 .surface[data-radius='md'] { border-radius: var(--border-radius-15) }

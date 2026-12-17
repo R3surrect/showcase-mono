@@ -31,7 +31,6 @@ import Select from "@/components/entities/Select/Select";
 import { createUnionGuard } from "@showcase-mono/backend/shared/guards";
 
 export const Component = () => {
-
     const {
         dismiss,
         isDismissed,
@@ -57,21 +56,36 @@ export const Component = () => {
         const task = tasks.find(task => task.id === taskId);
 
         return <>
-            <Button variant="transparent" size="none" onClick={() => updateTask({ id: taskId, isArchived: !task?.isArchived })} >
-                {
-                    task?.isArchived
-                        ? <LucideArchiveRestore fill="white" stroke="var(--warm-orange-400)" size={18} />
-                        : <LucideArchive fill="var(--warm-orange-400)" stroke="white" size={18} />
-                }
+            <Button
+                variant="transparent"
+                size="none"
+                onClick={() => updateTask({ id: taskId, isArchived: !task?.isArchived })}
+            >
+            {
+                task?.isArchived
+                ? <LucideArchiveRestore
+                    fill="white"
+                    stroke="var(--warm-orange-400)"
+                    size={18}
+                />
+                : <LucideArchive
+                    fill="var(--warm-orange-400)"
+                    stroke="white"
+                    size={18}
+                />
+            }
             </Button>
-            <Button variant="transparent" size="none" onClick={() => deleteTask({ id: taskId })}>
+            <Button
+                variant="transparent"
+                size="none"
+                onClick={() => deleteTask({ id: taskId })}
+            >
                 <LucideXCircle color="var(--warm-red-400)" size={18} />
             </Button>
         </>
     }
 
     const isStatView = createUnionGuard(statViewTypes);
-
     const renderTask = ({ task }: { task: TaskCardProps }) =>
         <motion.div
             key={task.id}
@@ -106,10 +120,14 @@ export const Component = () => {
                     title={selectedDate ? `Tasks on ${dayjs(selectedDate).locale('en').format('DD MMMM YYYY')}` : 'Scheduler'}
                     subElement={<Text color="var(--warm-green-500)">All tasks</Text>}
                 >
-                    {/* //TODO: separate to a reusable component */}
+                    {/* //TODO: separate to reusable component */}
                     {/* CREATE */}
                     <Button size="sm" onClick={() => setModalActive(true)}>
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucidePlusCircle />
                             Create Task
                         </Stack>
@@ -124,7 +142,11 @@ export const Component = () => {
                             setSelectedDate(undefined)
                         }}
                     >
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucideCalendarX />
                             All tasks
                         </Stack>
@@ -139,7 +161,11 @@ export const Component = () => {
                             setView((prev) => view === 'archived' ? prev : 'archived');
                         }}
                     >
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucideArchive />
                             Archive
                         </Stack>
@@ -154,7 +180,11 @@ export const Component = () => {
                             setView((prev) => view === 'inbox' ? prev : 'inbox');
                         }}
                     >
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucideInbox />
                             Inbox
                         </Stack>
@@ -169,7 +199,11 @@ export const Component = () => {
                             setView((prev) => view === 'deleted' ? prev : 'deleted');
                         }}
                     >
-                        <Stack align="center" direction="row" gap="md">
+                        <Stack
+                            align="center"
+                            direction="row"
+                            gap="md"
+                        >
                             <LucideTrash />
                             Deleted
                         </Stack>
@@ -199,8 +233,16 @@ export const Component = () => {
                         </Text>
                     </Banner>
                 }
-                <Stack direction="row" gap="sm" align="center">
-                    <Select name="state" value={statView} setValue={(value: string) => setStatView(isStatView(value) ? value : 'month')}>
+                <Stack
+                    direction="row"
+                    gap="sm"
+                    align="center"
+                >
+                    <Select
+                        name="state"
+                        value={statView}
+                        setValue={(value: string) => setStatView(isStatView(value) ? value : 'month')}
+                    >
                         <option value='day'>Day</option>
                         <option value='month'>Month</option>
                         <option value='year'>Year</option>
@@ -208,6 +250,9 @@ export const Component = () => {
                     <SegmentedPicker overflow="auto" wrap={true}>
                         {
                             stats.map((tag) => {
+                                const foregroundColor = 'var(--monochrome-200)';
+                                // const foregroundColor = getForeground(tag.color).toHslString();
+
                                 const Icon = tag.icon;
                                 return (
                                     <Tag
@@ -217,8 +262,15 @@ export const Component = () => {
                                         hasStroke={false}
                                         onClick={() => { }}
                                     >
-                                        <Icon size={16} strokeWidth={3} />
-                                        <Text weight="bold" color={colord(tag.color).darken(0.1).toHslString()}>{tag.label}</Text>
+                                        <Icon
+                                            size={16}
+                                            strokeWidth={3}
+                                            color={foregroundColor}
+                                        />
+                                        <Text
+                                            weight="bold"
+                                            color={foregroundColor}
+                                        >{tag.label}</Text>
                                     </Tag>
                                 );
                             })}
