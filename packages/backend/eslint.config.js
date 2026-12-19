@@ -12,8 +12,13 @@ export default tseslint.config(
         languageOptions: {
             ecmaVersion: "latest",
             sourceType: "module",
+            files: ['**/*.{ts,tsx}'],
             globals: {
                 ...globals.node,
+            },
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
             },
         },
         rules: {
