@@ -24,7 +24,7 @@ const Toolbar = ({
             setIsOpen={setIsOpen}
             placement={popoverAnchor}
             triggerElement={
-                <Button size='sm' variant='outline'>
+                <Button size='sm' variant='accent'>
                     <Icon />
                 </Button>
             }
