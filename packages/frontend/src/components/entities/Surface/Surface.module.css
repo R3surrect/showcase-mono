@@ -4,20 +4,19 @@
 
 .surface {
     /*TODO a11y */
-    outline        : none;
-    min-height     : 0;
-    padding        : 1.25rem;
-    background     : var(--lite-white);
-    border         : 1px solid var(--neutral-400);
-    backdrop-filter: blur(3.5rem);
-    transition     : .3s;
+    outline         : none;
+    min-height      : 0;
+    padding         : 1.25rem;
+    background-color: var(--surface-color, var(--lite-white));
+    border          : 1px solid var(--neutral-400);
+    backdrop-filter : blur(3.5rem);
+    transition      : .3s;
 
     height  : var(--surface-height, fit-content);
     width   : var(--surface-width, fit-content);
     overflow: var(--surface-overflow, auto);
     position: var(--surface-position, static);
 }
-
 
 .surface[data-radius='none'] { border-radius: 0 }
 .surface[data-radius='xs'] { border-radius: var(--border-radius-4) }
@@ -38,18 +37,17 @@
 .surface[data-padding='lg']   { padding: 1.5rem }
 
 .glass {
-    background-color: var(--glass-surface-light-45);
+    background-color: color-mix(in srgb, var(--surface-color, var(--lite-white)), transparent 40%);
+    
     border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 80%);
 }
 
 .solid {
-    background-color: var(--lite-white);
     border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 80%);
 
 }
 
 .outline {
     border: 1px solid color-mix(in srgb, var(--cold-blue-gray-400), transparent 60%);
-    background-color: var(--surface-color);
     box-shadow: none;
 }
