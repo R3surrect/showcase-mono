@@ -8,7 +8,7 @@
     cursor: pointer;
     z-index: 0;
     will-change: transform;
-    border: 1px solid var(--neutral-25);
+    border: 1px solid var(--neutral-275);
 }
 
 .colorElement:hover {

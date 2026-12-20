@@ -2,19 +2,19 @@
 
 /** Main Colors */
 :root {
-  --neutral-0  : hsl(214, 19%, 94%);
-  --neutral-25 : hsl(0, 0%, 64%);
-  --neutral-100: hsl(53, 22%, 92%);
-  --neutral-200: hsl(48, 31%, 84%);
-  --neutral-250: hsl(47, 18%, 70%);
-  --neutral-300: hsl(37, 13%, 56%);
-  --neutral-350: hsl(37, 18%, 54%);
-  --neutral-400: hsl(41, 25%, 53%);
-  --neutral-500: hsl(41, 23%, 43%);
-  --neutral-550: hsl(41, 21%, 40%);
-  --neutral-600: hsl(41, 24%, 34%);
-  --neutral-750: hsl(26, 22%, 30%);
-  --neutral-850: hsl(37, 26%, 23%);
+  --neutral-0   : hsl(214, 19%, 94%);
+  --neutral-100 : hsl(53, 22%, 92%);
+  --neutral-200 : hsl(48, 31%, 84%);
+  --neutral-2750: hsl(47, 18%, 70%);
+  --neutral-275 : hsl(0, 0%, 64%);
+  --neutral-300 : hsl(37, 13%, 56%);
+  --neutral-350 : hsl(37, 18%, 54%);
+  --neutral-400 : hsl(41, 25%, 53%);
+  --neutral-500 : hsl(41, 23%, 43%);
+  --neutral-550 : hsl(41, 21%, 40%);
+  --neutral-600 : hsl(41, 24%, 34%);
+  --neutral-750 : hsl(26, 22%, 30%);
+  --neutral-850 : hsl(37, 26%, 23%);
 
 /** Needs design-refactor */
   --lite-white: hsl(105, 0%, 98%);

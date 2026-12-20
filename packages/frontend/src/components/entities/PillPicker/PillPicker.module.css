@@ -45,7 +45,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  background-color: var(--neutral-250);
+  background-color: var(--neutral-2750);
   border-radius: var(--border-radius-15);
   z-index: 1;
   box-shadow: var(--shadow-sm);
