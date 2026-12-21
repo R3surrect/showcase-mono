@@ -27,8 +27,14 @@ const NoteCard = (props: NoteCardProps) => {
     });
 
     return hasSurface ?
-        <div className={stylesObj.noteCard}>
-            {props.toolbar}
+        <div
+            className={stylesObj.noteCard}
+            onContextMenu={
+                (e) => {
+                    e.preventDefault();
+                    props?.onRightClick?.()
+                }}
+        >
             <Surface
                 cornerRadius="sm"
                 overflow="hidden"
@@ -42,20 +48,19 @@ const NoteCard = (props: NoteCardProps) => {
                     compact
                 />
                 <div className={stylesObj.infoOverlay}>
+                    {props.toolbar}
                     <Stack
                         direction="column"
-                        gap="lg"
-                        align="stretch"
                         justify="center"
                         height="max"
+                        align="center"
                     >
                         {
                             !hasInfo && (
                                 <Stack direction="row" justify="center">
-                                    <Text size={4} color="var(--monochrome-700)">
+                                    <Text size={4} color="var(--monochrome-200)">
                                         No additional info
                                     </Text>
-                                    {props.toolbar}
                                 </Stack>
                             )
                         }
@@ -65,14 +70,13 @@ const NoteCard = (props: NoteCardProps) => {
                                 <Text
                                     truncateAfter={3}
                                     size={4}
-                                    color="var(--monochrome-700)"
+                                    color="var(--monochrome-200)"
                                     weight="bold"
                                     truncate
                                     wrap
                                 >
                                     {props.label || "No label"}
                                 </Text>
-                                {props.toolbar}
                             </Stack>}
                         <Stack
                             direction="column"
@@ -91,7 +95,7 @@ const NoteCard = (props: NoteCardProps) => {
                                     wrap
                                     truncateAfter={3}
                                     size={5}
-                                    color={"var(--monochrome-700)"}
+                                    color={"var(--monochrome-200)"}
                                     weight="bolder"
                                 >
                                     Task:
@@ -101,7 +105,7 @@ const NoteCard = (props: NoteCardProps) => {
                                     width="fit-content"
                                     size={5}
                                     weight="bold"
-                                    color="var(--monochrome-700)"
+                                    color="var(--monochrome-200)"
                                 >
                                     {props?.task?.label ?? "No task"}
                                 </Text>
@@ -118,14 +122,17 @@ const NoteCard = (props: NoteCardProps) => {
                                     wrap
                                     truncateAfter={3}
                                     size={5}
-                                    color="var(--monochrome-700)"
+                                    color="var(--monochrome-200)"
                                     weight="bolder"
                                 >
                                     Project:
                                 </Text>
                                 {
                                     props.project ?
-                                        <Tag color={getBackgroundColor(props.project.color).toHsl()} type="priority">
+                                        <Tag
+                                            color={getBackgroundColor(props.project.color).toHsl()}
+                                            type="priority"
+                                        >
                                             <Text
                                                 width="fit-content"
                                                 weight="bold"
@@ -137,7 +144,7 @@ const NoteCard = (props: NoteCardProps) => {
                                         : <Text
                                             width="fit-content"
                                             weight="bold"
-                                            color='var(--monochrome-800)'
+                                            color='var(--monochrome-200)'
                                         >
                                             No project
                                         </Text>
@@ -149,7 +156,7 @@ const NoteCard = (props: NoteCardProps) => {
                 <div className={stylesObj.fade}></div>
             </Surface>
         </div>
-        : <div className={stylesObj.wrapper}>
+        : <div className={stylesObj.wrapper} onContextMenu={(e) => { e.preventDefault(); props?.onRightClick?.() }}>
             {props.toolbar}
             <EditorView
                 editor={editor}

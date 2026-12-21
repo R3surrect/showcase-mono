@@ -5,4 +5,5 @@ export type NoteCardData = Pick<NoteProjectTaskPreviewOutput, 'label' | 'content
 export interface NoteCardProps extends NoteCardData {
     hasSurface?: boolean;
     toolbar?: React.ReactNode;
+    onRightClick?: VoidFunction;
 }

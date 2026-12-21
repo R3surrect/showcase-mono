@@ -10,7 +10,6 @@
 }
 
 .infoOverlay {
-
     transition: .3s;
     position: absolute;
     width: 100%;
@@ -20,9 +19,10 @@
     top: 0;
     bottom: 0;
     opacity: 0;
-    background-color: color-mix(in srgb, var(--lite-white), transparent var(--opacity-high));
+    background-color: color-mix(in srgb, var(--monochrome-900), transparent var(--opacity-medium));
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 1;
 }
 
 .infoOverlay:hover {
