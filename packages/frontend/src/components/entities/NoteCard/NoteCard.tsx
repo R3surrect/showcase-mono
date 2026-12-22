@@ -11,7 +11,7 @@ import stylesObj from "./NoteCard.module.css";
 import Grid from "../Grid/Grid";
 
 const NoteCard = (props: NoteCardProps) => {
-    const { hasSurface = true } = props;
+    const { hasSurface = true, forceHover = false } = props;
     const hasInfo = props.label || props.project || props.task;
 
     const editor = useEditor({
@@ -47,7 +47,7 @@ const NoteCard = (props: NoteCardProps) => {
                     overflow="hidden"
                     compact
                 />
-                <div className={stylesObj.infoOverlay}>
+                <div className={stylesObj.infoOverlay} data-force-hover={forceHover}>
                     {props.toolbar}
                     <Stack
                         direction="column"

@@ -6,4 +6,5 @@ export interface NoteCardProps extends NoteCardData {
     hasSurface?: boolean;
     toolbar?: React.ReactNode;
     onRightClick?: VoidFunction;
+    forceHover?: boolean;
 }
