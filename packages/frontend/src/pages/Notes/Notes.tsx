@@ -46,6 +46,8 @@ export const Component = () => {
         setUpdatingId(data.id);
     }
 
+    const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+
     return (
         <>
             <Stack gap="md">
@@ -97,8 +99,15 @@ export const Component = () => {
                                 label={data.label}
                                 content={data.content}
                                 project={data.project}
+                                onRightClick={() => setOpenMenuId(data.id)}
+                                forceHover={openMenuId === data.id}
                                 toolbar={
-                                    <Toolbar toolbarAnchor='rt' popoverAnchor='bottom'>
+                                    <Toolbar
+                                        toolbarAnchor='rt'
+                                        popoverAnchor='bottom'
+                                        isOpen={openMenuId === data.id}
+                                        setIsOpen={open => setOpenMenuId(open ? data.id : null)}
+                                    >
                                         <Surface cornerRadius='xs' variant='glass'>
                                             <Stack>
                                                 <PopoverToolbarItem
