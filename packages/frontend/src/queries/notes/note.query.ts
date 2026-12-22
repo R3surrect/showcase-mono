@@ -5,6 +5,7 @@ import type { Note, NoteCreateInput, NoteDeleteInput, NoteProjectTaskPreviewOutp
 
 export const notesKeys = { all: ['notes'] as const };
 
+export const useGetNotesQuery = () => useQuery(getNotesQueryOptions());
 export const getNotesQueryOptions = () => queryOptions({
     queryKey: notesKeys.all,
     staleTime: 5 * 60 * 1000,
@@ -18,8 +19,6 @@ export const getNotesQueryOptions = () => queryOptions({
         return res;
     },
 })
-
-export const useGetNotesQuery = () => useQuery(getNotesQueryOptions());
 
 export const useUpdateNotesQuery = () => {
     const queryClient = useQueryClient();

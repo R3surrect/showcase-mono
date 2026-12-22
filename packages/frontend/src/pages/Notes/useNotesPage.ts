@@ -1,10 +1,18 @@
 import useToast from "@/components/entities/Toast/useToast";
-import { useCreateNoteQuery, useDeleteNoteQuery, useGetNotesQuery, useUpdateNotesQuery } from "@/queries/notes/note.query";
+import {
+    useCreateNoteQuery,
+    useDeleteNoteQuery,
+    useGetNotesQuery,
+    useUpdateNotesQuery
+} from "@/queries/notes/note.query";
 import { useGetProjectsQuery } from "@/queries/projects/projects.query";
 import { useGetTasksQuery } from "@/queries/tasks/task.query";
 import { useHintStore } from "@/store/useHintStore";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { NoteCreateInput, NoteCreateInputDirty } from "@showcase-mono/backend/routes/api/v1/notes/notes.types";
+import type {
+    NoteCreateInput,
+    NoteCreateInputDirty
+} from "@showcase-mono/backend/routes/api/v1/notes/notes.types";
 import { noteCreateInputValidation } from "@showcase-mono/backend/routes/api/v1/notes/validations/note.create";
 import type { TaskBaseOutput } from "@showcase-mono/backend/routes/api/v1/tasks/tasks.types";
 import { baseExtensions } from "@showcase-mono/backend/shared/editor/editor.extensions";
@@ -39,15 +47,14 @@ const useNotesPage = () => {
     })
 
     const { field } = useController({ name: 'content', control });
+    const [updatingId, setUpdatingId] = useState<undefined | number>();
 
     const editor = useEditor({
         immediatelyRender: true,
         content: "",
         extensions: baseExtensions,
         editorProps: {
-            attributes: {
-                style: 'outline: none;',
-            },
+            attributes: { style: 'outline: none;' },
         },
         onUpdate: ({ editor }) => field.onChange(editor.getJSON())
     });
@@ -67,12 +74,17 @@ const useNotesPage = () => {
 
     const onValid = (data: NoteCreateInput) => {
         clearToasts();
-        createNote(data);
+
+        const isUpdating = updatingId !== undefined;
+        if (isUpdating)
+            updateNote({ id: updatingId, ...data });
+        else
+            createNote(data);
 
         pushToast({
-            text: `Note ${data.label} created`,
+            text: `Note ${data.label} ${isUpdating ? 'updated' : 'created'}`,
             type: 'popup',
-            label: 'Task created',
+            label: `Note ${isUpdating ? 'updated' : 'created'}`,
             status: 'success'
         });
     }
@@ -102,9 +114,10 @@ const useNotesPage = () => {
         updateNote,
         deleteNote,
         editor,
+        setUpdatingId,
 
         form: {
-            handleSubmit, onValid, onInvalid, register, control, setValue,
+            updatingId, handleSubmit, onValid, onInvalid, register, control, setValue,
             tasks, projects, projectTasks, isProjectsLoading, isTasksLoading,
             editor, isSubmitting, isDirty,
         },

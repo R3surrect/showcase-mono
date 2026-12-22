@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
     LucideArchive,
     LucideArchiveArrowUp,
@@ -23,7 +24,6 @@ import PopoverToolbarItem from '@/components/entities/Toolbar/components/Popover
 import NoteForm from './create';
 import type { NoteBaseOutput } from '@showcase-mono/backend/routes/api/v1/notes/notes.types';
 
-
 export const Component = () => {
     const {
         dismiss,
@@ -36,16 +36,15 @@ export const Component = () => {
         deleteNote,
         reset,
         form,
-        editor
+        editor,
+        setUpdatingId,
     } = useNotesPage();
 
     const setUpdateFields = (data: NoteBaseOutput) => {
-        reset({
-            ...data
-        });
+        reset({ ...data });
         editor?.commands.setContent(data.content);
+        setUpdatingId(data.id);
     }
-
 
     return (
         <>
@@ -100,13 +99,15 @@ export const Component = () => {
                                 project={data.project}
                                 toolbar={
                                     <Toolbar toolbarAnchor='rt' popoverAnchor='bottom'>
-                                        <Surface cornerRadius='xs'>
+                                        <Surface cornerRadius='xs' variant='glass'>
                                             <Stack>
                                                 <PopoverToolbarItem
                                                     icon={data.isArchived ? LucideArchiveArrowUp : LucideArchive}
                                                     label={data.isArchived ? 'Unarchive' : 'Archive'}
-                                                    onClick={() => updateNote({ id: data.id, isArchived: !data.isArchived })}
                                                     isSolid={data.isArchived}
+                                                    onClick={() =>
+                                                        updateNote({ id: data.id, isArchived: !data.isArchived })
+                                                    }
                                                 />
                                                 <PopoverToolbarItem
                                                     icon={LucidePencil}
@@ -131,7 +132,7 @@ export const Component = () => {
                         )
                     }
                 </Grid>
-            </Stack >
+            </Stack>
             <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
                 <Surface width='50vw' height='90vh'>
                     <NoteForm {...form} />
