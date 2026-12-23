@@ -10,12 +10,14 @@ export const noteUpdateOutputSchema = noteSchema
 
 export const noteUpdateValidation = noteSchema
     .omit({
-        id: true,
         createdAt: true,
         ownerId: true,
         pinnedAt: true
     })
-    .partial();
+    .partial()
+    .required({
+        id: true
+    });
 
 export const noteDbUpdateValidation = noteSchema
     .omit({
