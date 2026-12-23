@@ -20,7 +20,7 @@ export default {
     'scope-enum': async (ctx) => {
       const [, , pnpmPackages] = await pnpmScopes.rules['scope-enum'](ctx);
       const componentScopes = getDirectoryNames('packages/frontend/src/components/entities');
-      const globalScopes = ['mono', 'root', 'release', 'ci', 'cd', 'deps', 'db', 'infra'];
+      const globalScopes = ['mono', 'root', 'release', 'ci', 'cd', 'deps', 'db', 'infra', 'validation'];
       const frontendScopes = [
         'toast', 'ui', 'queries', 'scheduler', 'projects', 'tags',
         'notes', 'tasks', 'lib',
