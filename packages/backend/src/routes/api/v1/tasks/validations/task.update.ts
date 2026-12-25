@@ -11,15 +11,16 @@ export const taskUpdateOutputSchema = taskSchema
 
 export const taskUpdateValidation = taskSchema
     .omit({
+        id: true,
         createdAt: true,
         ownerId: true,
         pinnedAt: true,
     })
     .extend(hasTagsReferenceMixin)
     .partial()
-    .required({
-        id: true
-    });
+    // .required({
+    //     id: true
+    // });
 
 export const taskDbUpdateValidation = taskSchema
     .omit({

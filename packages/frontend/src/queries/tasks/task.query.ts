@@ -36,7 +36,7 @@ export const useUpdateTaskQuery = () => {
                         : task
                 ))
         },
-        mutationFn: async (data: TaskUpdateInput) => TasksService.updateTask(data),
+        mutationFn: async (data: { id: number } & TaskUpdateInput) => TasksService.updateTask(data),
         onSuccess: (data) => {
             pushToast({
                 text: `Task "${data?.label}" updated`,
