@@ -25,10 +25,14 @@ import Tag from "@/components/entities/Tag/Tag";
 import Surface from "@/components/entities/Surface/Surface";
 import TaskCreateForm from "./create";
 import useSchedulerPage from "./useSchedulerPage";
-import { hintId, statViewTypes } from "./Scheduler.constants";
+import { hintId, STAT_VIEW_OPTIONS } from "./Scheduler.constants";
 import type { TaskCardProps } from "@/components/entities/TaskCard/TaskCard.types";
 import Select from "@/components/entities/Select/Select";
 import { createUnionGuard } from "@showcase-mono/backend/shared/guards";
+import Option from "@/components/entities/Select/components/Option/Option";
+import { COLORS } from "@/global/styles/ts/variables";
+
+const isStatView = createUnionGuard(STAT_VIEW_OPTIONS.map(f => f.value));
 
 export const Component = () => {
     const {
@@ -61,19 +65,19 @@ export const Component = () => {
                 size="none"
                 onClick={() => updateTask({ id: taskId, isArchived: !task?.isArchived })}
             >
-            {
-                task?.isArchived
-                ? <LucideArchiveRestore
-                    fill="white"
-                    stroke="var(--warm-orange-400)"
-                    size={18}
-                />
-                : <LucideArchive
-                    fill="var(--warm-orange-400)"
-                    stroke="white"
-                    size={18}
-                />
-            }
+                {
+                    task?.isArchived
+                        ? <LucideArchiveRestore
+                            fill="white"
+                            stroke="var(--warm-orange-400)"
+                            size={18}
+                        />
+                        : <LucideArchive
+                            fill="var(--warm-orange-400)"
+                            stroke="white"
+                            size={18}
+                        />
+                }
             </Button>
             <Button
                 variant="transparent"
@@ -85,7 +89,8 @@ export const Component = () => {
         </>
     }
 
-    const isStatView = createUnionGuard(statViewTypes);
+    const currentId = STAT_VIEW_OPTIONS.find(f => f.value === statView)?.id ?? 2;
+
     const renderTask = ({ task }: { task: TaskCardProps }) =>
         <motion.div
             key={task.id}
@@ -240,18 +245,23 @@ export const Component = () => {
                 >
                     <Select
                         name="state"
-                        value={statView}
-                        setValue={(value: string) => setStatView(isStatView(value) ? value : 'month')}
+                        value={String(currentId)}
+                        width="fit"
+                        setValue={(raw) => {
+                            const found = STAT_VIEW_OPTIONS.find(f => String(f.id) === raw)?.value;
+                            setStatView(isStatView(found) ? found : 'month');
+                        }}
                     >
-                        <option value='day'>Day</option>
-                        <option value='month'>Month</option>
-                        <option value='year'>Year</option>
+                        {
+                            STAT_VIEW_OPTIONS.map(field =>
+                                <Option id={field.id} key={field.id} label={field.label} />
+                            )
+                        }
                     </Select>
-                    <SegmentedPicker overflow="auto" wrap={true}>
+                    <SegmentedPicker overflow="visible" wrap={true}>
                         {
                             stats.map((tag) => {
-                                const foregroundColor = 'var(--monochrome-200)';
-                                // const foregroundColor = getForeground(tag.color).toHslString();
+                                const foregroundColor = colord(COLORS.monochrome200).toHslString();
 
                                 const Icon = tag.icon;
                                 return (
@@ -261,6 +271,12 @@ export const Component = () => {
                                         type={'default'}
                                         hasStroke={false}
                                         onClick={() => { }}
+
+                                        layout="position"
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: 0.15 }}
                                     >
                                         <Icon
                                             size={16}
@@ -270,7 +286,9 @@ export const Component = () => {
                                         <Text
                                             weight="bold"
                                             color={foregroundColor}
-                                        >{tag.label}</Text>
+                                        >
+                                            {tag.label}
+                                        </Text>
                                     </Tag>
                                 );
                             })}
