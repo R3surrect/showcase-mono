@@ -9,10 +9,10 @@ export default tseslint.config(
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {
+        files: ['**/*.{ts,tsx}'],
         languageOptions: {
             ecmaVersion: "latest",
             sourceType: "module",
-            files: ['**/*.{ts,tsx}'],
             globals: {
                 ...globals.node,
             },
