@@ -17,7 +17,7 @@ const useSchedulerPage = () => {
     const isDismissed = useHintStore(store => store.data[hintId])
     const [selectedDate, setSelectedDate] = useState<Date | undefined>();
     const [modalActive, setModalActive] = useState(false);
-    
+
     const [statView, setStatView] = useState<StatViewTypes>('month');
 
     const { data: tasks = [], isLoading: isTasksLoading } = useGetTasksQuery();
