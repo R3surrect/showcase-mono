@@ -32,7 +32,7 @@ const NoteCard = (props: NoteCardProps) => {
             onContextMenu={
                 (e) => {
                     e.preventDefault();
-                    props?.onRightClick?.()
+                    props?.onRightClick?.({ x: e.clientX, y: e.clientY })
                 }}
         >
             <Surface
@@ -156,7 +156,13 @@ const NoteCard = (props: NoteCardProps) => {
                 <div className={stylesObj.fade}></div>
             </Surface>
         </div>
-        : <div className={stylesObj.wrapper} onContextMenu={(e) => { e.preventDefault(); props?.onRightClick?.() }}>
+        : <div
+            className={stylesObj.wrapper}
+            onContextMenu={(e) => {
+                e.preventDefault();
+                props?.onRightClick?.({ x: e.clientX, y: e.clientY })
+            }}
+        >
             {props.toolbar}
             <EditorView
                 editor={editor}

@@ -1,5 +1,4 @@
 import stylesObj from './Popover.module.css';
-import { type ReactNode } from 'react';
 import {
     FloatingPortal,
     useFloating,
@@ -10,17 +9,9 @@ import {
     useInteractions,
     useClick,
     useDismiss,
-    type Placement
+    useClientPoint,
 } from '@floating-ui/react';
-
-interface PopoverProps {
-    triggerElement: ReactNode;
-    children: ReactNode;
-    defaultOpen?: boolean;
-    placement?: Placement;
-    isOpen: boolean;
-    setIsOpen: (open: boolean) => void;
-}
+import type { PopoverProps } from './Popover.types';
 
 const Popover = ({
     triggerElement,
@@ -28,14 +19,15 @@ const Popover = ({
     placement = 'bottom',
     isOpen,
     setIsOpen,
+    anchorPoint
 }: PopoverProps) => {
     const { refs, floatingStyles, context } = useFloating({
         open: isOpen,
         onOpenChange: setIsOpen,
-        placement: placement,
+        placement: anchorPoint ? 'bottom-start' : placement,
         whileElementsMounted: autoUpdate,
         middleware: [
-            offset(16),
+            offset(anchorPoint ? 2 : 16),
             flip(),
             shift(),
         ],
@@ -43,10 +35,16 @@ const Popover = ({
 
     const click = useClick(context);
     const dismiss = useDismiss(context);
+    const clientPoint = useClientPoint(context, {
+        enabled: !!anchorPoint,
+        x: anchorPoint?.x,
+        y: anchorPoint?.y,
+    })
 
     const { getReferenceProps, getFloatingProps } = useInteractions([
         click,
         dismiss,
+        clientPoint
     ]);
 
     return (
@@ -58,18 +56,24 @@ const Popover = ({
             >
                 {triggerElement}
             </div>
-            {isOpen && (
-                <FloatingPortal>
-                    <div
-                        ref={refs.setFloating}
-                        className={stylesObj.popoverWrapper}
-                        {...getFloatingProps()}
-                        style={floatingStyles}
-                    >
-                        {children}
-                    </div>
-                </FloatingPortal>
-            )}
+            {
+                isOpen && (
+                    <FloatingPortal>
+                        <div
+                            ref={refs.setFloating}
+                            className={stylesObj.popoverWrapper}
+                            {...getFloatingProps()}
+                            onContextMenu={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                            }}
+                            style={floatingStyles}
+                        >
+                            {children}
+                        </div>
+                    </FloatingPortal>
+                )
+            }
         </>
     );
 };

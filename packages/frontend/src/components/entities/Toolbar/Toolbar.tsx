@@ -15,6 +15,7 @@ const Toolbar = ({
     toolbarAnchor = 'rt',
     icon: Icon = LucideEllipsis,
     popoverAnchor = 'bottom',
+    anchorPoint,
     children
 }: ToolbarProps) => {
     return <div style={{ position: 'absolute', ...ANCHOR_STYLES[toolbarAnchor] }}>
@@ -22,6 +23,8 @@ const Toolbar = ({
             isOpen={isOpen}
             setIsOpen={setIsOpen}
             placement={popoverAnchor}
+            anchorPoint={anchorPoint}
+            key={anchorPoint ? 'point' : 'anchor'}
             triggerElement={
                 <Button
                     size='sm'

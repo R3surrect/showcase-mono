@@ -23,6 +23,7 @@ import { COLORS } from '@global/styles/ts/variables';
 import PopoverToolbarItem from '@/components/entities/Toolbar/components/PopoverToolbarItem';
 import NoteForm from './create';
 import type { NoteBaseOutput } from '@showcase-mono/backend/routes/api/v1/notes/notes.types';
+import type { AnchorPoint } from '@/components/shared/Popover/Popover.types';
 
 export const Component = () => {
     const {
@@ -46,7 +47,7 @@ export const Component = () => {
         setUpdatingId(data.id);
     }
 
-    const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+    const [menu, setMenu] = useState<{ id: number, point?: AnchorPoint } | null>(null);
 
     return (
         <>
@@ -99,14 +100,15 @@ export const Component = () => {
                                 label={data.label}
                                 content={data.content}
                                 project={data.project}
-                                onRightClick={() => setOpenMenuId(data.id)}
-                                forceHover={openMenuId === data.id}
+                                onRightClick={point => setMenu({ id: data.id, point })}
+                                forceHover={menu?.id === data.id}
                                 toolbar={
                                     <Toolbar
                                         toolbarAnchor='rt'
                                         popoverAnchor='bottom'
-                                        isOpen={openMenuId === data.id}
-                                        setIsOpen={open => setOpenMenuId(open ? data.id : null)}
+                                        isOpen={menu?.id === data.id}
+                                        setIsOpen={open => setMenu(open ? { id: data.id } : null)}
+                                        anchorPoint={menu?.id === data.id ? menu.point : undefined}
                                     >
                                         <Surface cornerRadius='xs' variant='glass'>
                                             <Stack>
