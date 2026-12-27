@@ -4,16 +4,20 @@ import type { EditorVars, EditorViewProps } from "./EditorView.types";
 import Surface from "@/components/entities/Surface/Surface";
 import clsx from "clsx";
 
-const EditorView = ({ editor, compact = false, overflow = 'scroll', ...props }: EditorViewProps) => {
+const EditorView = ({
+    editor,
+    compact = false,
+    overflow = 'scroll',
+    height,
+    ...props
+}: EditorViewProps) => {
     const style: EditorVars = {
-        overflow: overflow
+        overflow: overflow,
+        "--editor-height": height,
     };
 
     const component = <EditorContent
-        className={clsx(
-            stylesObj.editorView,
-            compact && stylesObj.compact
-        )}
+        className={clsx(stylesObj.editorView, compact && stylesObj.compact)}
         editor={editor}
         style={style}
         {...props}
