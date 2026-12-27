@@ -3,10 +3,10 @@ import type { HTMLMotionProps } from "motion/react";
 import type { AxisSizeVariations } from "../_shared/system.types";
 
 export interface Task {
-    completed: number;
-    pending: number;
-    overdue: number;
-    scheduled: number;
+    completed : number;
+    pending   : number;
+    overdue   : number;
+    scheduled : number;
     inProgress: number;
 }
 
