@@ -7,6 +7,7 @@ import {
     List, ListOrdered,
     Minus,
     Undo, Redo,
+    SquareCode,
 } from "lucide-react";
 import type { ToolbarButton } from "./EditorToolbar.types";
 
@@ -45,6 +46,13 @@ export const toolbarButtons: ToolbarButton[] = [
         icon: Code,
         isActive: editor => editor.isActive('code'),
         run: editor => editor.chain().focus().toggleCode().run(),
+    },
+    {
+        id: 'codeBlock',
+        label: 'Code Block',
+        icon: SquareCode,
+        isActive: editor => editor.isActive('codeBlock'),
+        run: editor => editor.chain().focus().toggleCodeBlock().run(),
     },
     {
         id: 'bulletList',
