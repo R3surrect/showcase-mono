@@ -9,29 +9,33 @@ import type {
     OPACITY_TYPES,
     BASE_SIZE_TYPES,
     TEXT_ALIGN_TYPES,
-    AXIS_SIZE_TYPES,
     WEIGHTS_TYPES,
     SIZE_TYPES,
     OVERFLOW_TYPES,
     POSITION_TYPES,
-    ANCHOR_TYPES
+    ANCHOR_TYPES,
+    AXIS_SIZE_TYPES
 } from "./system.constants";
 
-export type Size               = typeof BASE_SIZE_TYPES[number];
-export type Direction          = typeof DIRECTION_TYPES[number];
-export type BaseAlignment      = typeof BASE_ALIGN_TYPES[number];
-export type BoxAlignment       = typeof BOX_ALIGN_TYPES[number];
-export type Justify            = typeof JUSTIFY_TYPES[number];
-export type TextAlign          = typeof TEXT_ALIGN_TYPES[number];
-export type OpacityLevel       = typeof OPACITY_TYPES[number];
-export type AxisSizeVariations = typeof AXIS_SIZE_TYPES[number] | (string & {});  //! FIX IT
-export type Weights            = typeof WEIGHTS_TYPES[number];
-export type Sizes              = typeof SIZE_TYPES[number];
-export type Overflows          = typeof OVERFLOW_TYPES[number];
-export type Positions          = typeof POSITION_TYPES[number];
-export type Anchors            = typeof ANCHOR_TYPES[number];
+export type LiteralUnion <Suggestions extends string> = Suggestions | (string & {});
+
+export type AxisSizeVariations = LiteralUnion<typeof AXIS_SIZE_TYPES[number]>;
+
+export type Size          = typeof BASE_SIZE_TYPES[number];
+export type Direction     = typeof DIRECTION_TYPES[number];
+export type BaseAlignment = typeof BASE_ALIGN_TYPES[number];
+export type BoxAlignment  = typeof BOX_ALIGN_TYPES[number];
+export type Justify       = typeof JUSTIFY_TYPES[number];
+export type TextAlign     = typeof TEXT_ALIGN_TYPES[number];
+export type OpacityLevel  = typeof OPACITY_TYPES[number];
+export type Weights       = typeof WEIGHTS_TYPES[number];
+export type Sizes         = typeof SIZE_TYPES[number];
+export type Overflows     = typeof OVERFLOW_TYPES[number];
+export type Positions     = typeof POSITION_TYPES[number];
+export type Anchors       = typeof ANCHOR_TYPES[number];
+
 export interface ColorSet {
-    id   : string;
+    id: string;
     color: HslColor;
 };
 

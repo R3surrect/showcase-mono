@@ -8,27 +8,31 @@ import { AXIS_SIZE_TYPES, DEFAULT_HSL_COLOR } from '../_shared/system.constants'
 const AXIS_SIZE_SET = new Set<string>(AXIS_SIZE_TYPES);
 
 const Surface = ({
-    variant = 'solid',
+    variant      = 'solid',
     cornerRadius = 'md',
-    color = 'var(--lite-white)',
+    color        = 'var(--lite-white)',
     ref,
     children,
     isAnimated = false,
-    height = 'fit',
-    width = 'max',
-    overflow = 'auto',
-    padding = 'md',
-    position = 'static',
+    height     = 'fit',
+    maxHeight  = 'none',
+    width      = 'max',
+    maxWidth   = 'none',
+    overflow   = 'auto',
+    padding    = 'md',
+    position   = 'static',
     ...props
 }: SurfaceProps) => {
     const isHeightCustomValue = !AXIS_SIZE_SET.has(height);
     const isWidthCustomValue = !AXIS_SIZE_SET.has(width);
     const style: SurfaceVars = {
-        '--surface-color': color || colord(DEFAULT_HSL_COLOR.color).toHslString(),
+        '--surface-color'   : color || colord(DEFAULT_HSL_COLOR.color).toHslString(),
         '--surface-overflow': overflow,
         '--surface-position': position,
         ...(isHeightCustomValue && { '--surface-height': height }),
-        ...(isWidthCustomValue && { '--surface-width': width }),
+        '--surface-max-height': maxHeight,
+        ...(isWidthCustomValue  && { '--surface-width' : width }),
+        '--surface-max-width': maxWidth,
     };
     
     return (

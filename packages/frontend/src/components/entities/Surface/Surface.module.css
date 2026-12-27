@@ -6,6 +6,8 @@
     /*TODO a11y */
     outline         : none;
     min-height      : 0;
+    max-width       : var(--surface-max-width, none);
+    max-height      : var(--surface-max-height, none);
     padding         : 1.25rem;
     background-color: var(--surface-color, var(--lite-white));
     border          : 1px solid var(--neutral-400);
