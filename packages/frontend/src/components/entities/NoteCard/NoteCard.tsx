@@ -84,7 +84,7 @@ const NoteCard = (props: NoteCardProps) => {
                             gap="sm"
                         >
                             <Grid
-                                gap="none"
+                                gap="sm"
                                 columns={2}
                                 height="fit"
                                 alignItems="center"
@@ -109,14 +109,6 @@ const NoteCard = (props: NoteCardProps) => {
                                 >
                                     {props?.task?.label ?? "No task"}
                                 </Text>
-                            </Grid>
-                            <Grid
-                                gap="none"
-                                columns={2}
-                                height="fit"
-                                alignItems="center"
-                                justifyItems="center"
-                            >
                                 <Text
                                     truncate
                                     wrap
