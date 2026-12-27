@@ -42,7 +42,7 @@ export const Component = () => {
     } = useNotesPage();
 
     const setUpdateFields = (data: NoteBaseOutput) => {
-        reset({ ...data });
+        reset({ ...data }, { keepDefaultValues: true });
         editor?.commands.setContent(data.content);
         setUpdatingId(data.id);
     }
@@ -56,7 +56,12 @@ export const Component = () => {
                     <Button
                         size="sm"
                         variant={"outline"}
-                        onClick={() => setIsModalOpen(true)}
+                        onClick={() => {
+                            editor?.commands.setContent('');
+                            reset();
+                            setUpdatingId(undefined);
+                            setIsModalOpen(true);
+                        }}
                     >
                         <Stack
                             align="center"
@@ -145,7 +150,7 @@ export const Component = () => {
                 </Grid>
             </Stack>
             <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                <Surface width='50vw' height='90vh'>
+                <Surface width='55vw' height='fit' maxHeight='90vh'>
                     <NoteForm {...form} />
                 </Surface>
             </Modal>

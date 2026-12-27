@@ -38,9 +38,18 @@ const NoteForm = (
     const isUpdating = updatingId !== undefined;
 
     return <form onSubmit={handleSubmit(onValid, onInvalid)}>
-        <Stack direction='column' gap='md' justify="space-between" height="max">
+        <Stack
+            direction='column'
+            gap='md'
+            justify="space-between"
+            height="max"
+        >
             <Text size={4} color='var(--neutral-850)'>{isUpdating ? "Update note" : "Create note"}</Text>
-            <Stack direction='column' justify="space-between" height="max">
+            <Stack
+                direction='column'
+                justify="space-between"
+                height="max"
+            >
                 <Input labelText='Label' {...register('label')} />
                 <Stack
                     direction='row'
@@ -124,7 +133,7 @@ const NoteForm = (
                 </Stack>
 
                 <EditorToolbar editor={editor} />
-                <EditorView editor={editor} />
+                <EditorView editor={editor} height="30rem" />
 
                 <Button
                     variant="accent"
@@ -135,7 +144,7 @@ const NoteForm = (
                     <Stack direction="row" align="center">
                         {
                             !isUpdating
-                                ? <LucidePlusCircle    color={colord(COLORS.neutral100).toHslString()} />
+                                ? <LucidePlusCircle color={colord(COLORS.neutral100).toHslString()} />
                                 : <CircleFadingArrowUp color={colord(COLORS.neutral100).toHslString()} />
                         }
                         <Text size={5} color={colord(COLORS.neutral100).toHslString()}>
