@@ -1,5 +1,5 @@
 import stylesObj from './Popover.module.css';
-import { type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { type ReactNode } from 'react';
 import {
     FloatingPortal,
     useFloating,
@@ -19,7 +19,7 @@ interface PopoverProps {
     defaultOpen?: boolean;
     placement?: Placement;
     isOpen: boolean;
-    setIsOpen: Dispatch<SetStateAction<boolean>>;
+    setIsOpen: (open: boolean) => void;
 }
 
 const Popover = ({

@@ -7,7 +7,7 @@
     "editor.formatOnSave": false,
     "eslint.workingDirectories": [
         {
-            "mode": "auto"
+            "pattern": "./packages/*/"
         }
     ],
     "[typescriptreact]": {

@@ -8,15 +8,15 @@ const isInStackWidth = createUnionGuard(STACK_WIDTH_TYPES);
 const isInGapSize = createUnionGuard(BASE_SIZE_TYPES)
 
 const Stack = ({
-    gap = 'md',
-    align = 'stretch',
+    gap       = 'md',
+    align     = 'stretch',
     direction = 'column',
-    wrap = false,
-    justify = 'start',
+    wrap      = false,
+    justify   = 'start',
     children,
     ref,
-    height = 'fit',
-    width = 'auto',
+    height   = 'fit',
+    width    = 'auto',
     overflow = 'visible',
     position = 'static',
     ...props
@@ -24,22 +24,22 @@ const Stack = ({
     const isStackWidth = isInStackWidth(width);
 
     const style: StackVars = {
-        '--stack-gap': isInGapSize(gap) ? `var(--indent-${gap})` : gap,
-        '--stack-align': align,
+        '--stack-gap'      : isInGapSize(gap) ? `var(--indent-${gap})`: gap,
+        '--stack-align'    : align,
         '--stack-direction': direction,
-        '--stack-justify': justify,
-        '--stack-overflow': overflow,
-        'position': position,
+        '--stack-justify'  : justify,
+        '--stack-overflow' : overflow,
+        'position'         : position,
         ...(!isStackWidth && { '--stack-width': width })
     };
 
     const componentProps = {
-        ref: ref,
-        className: stylesObj.stack,
-        ...(width && isStackWidth && { 'data-width': width }),
-        'data-wrap': wrap,
+        style        : style,
+        ref          : ref,
+        className    : stylesObj.stack,
+        'data-wrap'  : wrap,
         'data-height': height,
-        style,
+        ...(width && isStackWidth && { 'data-width': width }),
         ...props
     }
 

@@ -6,7 +6,7 @@
     container-type: inline-size;
     grid-area: sidebar;
     background: var(--neutral-0);
-    border-right: 1px solid var(--neutral-250);
+    border-right: 1px solid var(--neutral-2750);
     box-shadow: var(--sidebar-shadow);
 
     font-weight: 700;

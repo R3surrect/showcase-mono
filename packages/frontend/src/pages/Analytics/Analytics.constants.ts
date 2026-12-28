@@ -14,7 +14,7 @@ export const dashboardStatMock: DashboardStatBlockFullProps[] = [
     {
         id: '1',
         icon: LucideTarget,
-        color: 'var(--neutral-250)',
+        color: 'var(--neutral-2750)',
         label: 'Всего задач',
         value: '25',
         subtitle: '4 проекта · 6 заметок'
@@ -70,7 +70,7 @@ export const dashboardStatMock: DashboardStatBlockFullProps[] = [
     {
         id: '8',
         icon: LucideLayers,
-        color: 'var(--neutral-250)',
+        color: 'var(--neutral-2750)',
         label: 'Задач на проект',
         value: '6',
         subtitle: 'в среднем'

@@ -5,12 +5,20 @@ import stylesObj from './Select.module.css';
 import Text from '@components/entities/Text/Text';
 import type { SelectProps } from './Select.types';
 
-const Select = ({ id, value, name, setValue, labelText, children }: SelectProps) => {
+const Select = ({
+    id,
+    value,
+    name,
+    setValue,
+    labelText,
+    width = 'max',
+    children
+}: SelectProps) => {
     const genId = useId();
     const controlId = id || genId;
 
     return (
-        <Stack gap='sm' justify='space-between' width='max'>
+        <Stack gap='sm' justify='space-between' width={width}>
             {labelText && (
                 <Text
                     as='label'

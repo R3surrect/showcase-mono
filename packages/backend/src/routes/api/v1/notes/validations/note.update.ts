@@ -15,7 +15,10 @@ export const noteUpdateValidation = noteSchema
         ownerId: true,
         pinnedAt: true
     })
-    .partial();
+    .partial()
+    // .required({
+    //     id: true
+    // });
 
 export const noteDbUpdateValidation = noteSchema
     .omit({

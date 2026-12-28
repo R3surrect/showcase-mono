@@ -2,11 +2,15 @@ import { projectSchema } from "../projects.schema.js";
 
 export const projectUpdateValidation = projectSchema
     .omit({
-        id: true,
         ownerId: true,
         createdAt: true,
         pinnedAt: true,
-    }).partial();
+    })
+    .partial()
+    .required({
+        id: true
+    })
+    ;
 
 export const projectDbUpdateValidation = projectSchema
     .omit({

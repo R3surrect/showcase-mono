@@ -11,8 +11,8 @@ export const noteSchema = z.object({
 
     content: z.record(z.string(), z.unknown()).refine(isValidEditorDoc, 'Invalid document'),
     ownerId: z.number().int().positive(),
-    projectId: z.number().int().positive().optional(),
-    taskId: z.number().int().positive().optional(),
+    projectId: z.number().int().positive().nullish(),
+    taskId: z.number().int().positive().nullish(),
 
     createdAt: z.date().or(z.iso.datetime()),
     updatedAt: z.date().or(z.iso.datetime()),

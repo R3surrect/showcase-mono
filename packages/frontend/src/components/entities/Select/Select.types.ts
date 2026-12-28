@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
+import type { StackWidth } from "../Stack/Stack.types";
 
 export interface SelectProps extends ComponentPropsWithRef<'select'> {
     id?: string;
@@ -8,4 +9,5 @@ export interface SelectProps extends ComponentPropsWithRef<'select'> {
     name?: string;
     labelText?: string;
     ref?: React.Ref<HTMLSelectElement>;
+    width?: StackWidth;
 }

@@ -17,7 +17,12 @@ const EditorToolbar = ({ editor }: { editor: Editor }) => {
         ),
     });
 
-    return <Stack direction='row' gap='sm' justify='space-between'>
+    return <Stack
+        direction='row'
+        gap='sm'
+        justify='space-evenly'
+        wrap
+    >
         {toolbarButtons.map(({ id, label, icon: Icon, run }) =>
             <Button
                 key={id}
@@ -29,7 +34,7 @@ const EditorToolbar = ({ editor }: { editor: Editor }) => {
                 disabled={buttonsState[id].isDisabled}
                 onClick={() => run(editor)}
             >
-                <Icon size="14" />
+                <Icon size="14" color={buttonsState[id].isActive ? 'var(--neutral-100)' : 'var(--neutral-350)'} />
             </Button>
         )}
     </Stack>

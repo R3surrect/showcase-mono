@@ -7,6 +7,7 @@ import type { TagVars, TagProps } from '@/components/entities/Tag/Tag.types';
 import stylesObj from './Tag.module.css';
 import Button from '@components/entities/Button/Button';
 import Stack from '@components/entities/Stack/Stack';
+import { COLORS } from '@/global/styles/ts/variables';
 
 const Tag = (props: TagProps) => {
     const genId = useId();
@@ -23,7 +24,7 @@ const Tag = (props: TagProps) => {
         innerJustify = 'center',
         ...rest
     } = props;
-    const tagId = isSystem ? genId : `${id}`;
+    const tagId = isSystem || id === undefined ? genId : String(id);
 
     const style: TagVars = {
         '--tag-color': colord(color).toHslString(),
@@ -57,7 +58,7 @@ const Tag = (props: TagProps) => {
                             radius='lg'
                             onClick={() => id && onEditAction(id)}
                         >
-                            <LucidePencil size={16} color='var(--neutral-400)' />
+                            <LucidePencil size={16} color={colord(COLORS.neutral400).toHslString()} />
                         </Button>
                     }
                     {
@@ -66,7 +67,7 @@ const Tag = (props: TagProps) => {
                             size='none'
                             onClick={() => id && onDeleteAction(id)}
                         >
-                            <LucideCircleX size={16} color='var(--status-error)' />
+                            <LucideCircleX size={16} color={colord(COLORS.warmRed400).toHslString()} />
                         </Button>
                     }
                 </Stack>
